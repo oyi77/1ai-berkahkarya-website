@@ -8,14 +8,18 @@ interface Props {
   title: string;
   subtitle: string;
   items: SaasProduct[];
+  startingItems?: SaasProduct[];
+  locale?: 'id' | 'en';
+  eyebrow?: string;
 }
 
-export default function EcosystemShowcase({ title, subtitle, items }: Props) {
+export default function EcosystemShowcase({ title, subtitle, items, startingItems = [], locale = 'id', eyebrow }: Props) {
+  const isId = locale === 'id';
   return (
-    <section className={styles.section} id="produk" aria-labelledby="ecosystem-title">
+    <section className={styles.section} id="ekosistem" aria-labelledby="ecosystem-title">
       <div className={styles.wrap}>
         <div className={`animate-on-scroll ${styles.heading}`} data-animate="fade-up">
-          <span className={styles.eyebrow}>LIVE PRODUCTS</span>
+          <span className={styles.eyebrow}>{eyebrow || (isId ? 'EKOSISTEM' : 'ECOSYSTEM')}</span>
           <h2 id="ecosystem-title" className={styles.title}>{title}</h2>
           <p className={styles.subtitle}>{subtitle}</p>
         </div>
@@ -52,7 +56,7 @@ export default function EcosystemShowcase({ title, subtitle, items }: Props) {
                     />
                     <div className={styles.screenshotOverlay}>
                       <span className={styles.screenshotUrl}>{item.url}</span>
-                      <span className={styles.screenshotBadge}>LIVE</span>
+                      {item.status === 'live' && <span className={styles.screenshotBadge}>LIVE</span>}
                     </div>
                   </div>
                 ) : (
@@ -70,13 +74,19 @@ export default function EcosystemShowcase({ title, subtitle, items }: Props) {
                 <p className={styles.desc}>{item.description}</p>
                 <span className={styles.highlight}>{item.highlight}</span>
                 <span className={styles.link}>
-                  <span className={styles.linkText}>Open Live Demo</span>
+                  <span className={styles.linkText}>{item.status === 'live' ? (isId ? 'Buka demo live' : 'Open live demo') : (isId ? 'Belum dibuka untuk demo' : 'Not open for demo yet')}</span>
                   <span className={styles.linkArrow} aria-hidden="true">→</span>
                 </span>
               </a>
             );
           })}
         </div>
+        {startingItems.length > 0 && (
+          <p className={styles.subtitle} style={{ marginTop: '2rem' }}>
+            {isId ? 'Sedang disiapkan kembali, belum dibuka untuk demo: ' : 'Being brought back online, not open for demo yet: '}
+            {startingItems.map((i) => i.name).join(' · ')}
+          </p>
+        )}
       </div>
     </section>
   );
