@@ -61,7 +61,7 @@ export default function Footer() {
             <li><a href={`/${locale}/adforge-ai`}>AdForge AI</a></li>
             <li><a href={`/${locale}/ai-agent-pro`}>AI Agent Pro</a></li>
             <li><a href={`/${locale}/digital-products`}>{locale === 'id' ? 'Produk Digital' : 'Digital Products'}</a></li>
-            <li><a href={`/${locale}/one-ai`}>1Ai</a></li>
+            <li><a href={`/${locale}/one-ai`}>1AI</a></li>
           </ul>
         </div>
 
@@ -98,7 +98,7 @@ export default function Footer() {
       </div>
 
       <div className={styles.bottom}>
-        <p>© {new Date().getFullYear()} BerkahKarya · Berkah Karya Digital Agency · Jombang, Jawa Timur</p>
+        <p>{'© '}{new Date().getFullYear()} BerkahKarya · Berkah Karya Digital Agency · Jombang, Jawa Timur</p>
         <p className={styles.network}>
           {locale === 'id' ? (
             <>

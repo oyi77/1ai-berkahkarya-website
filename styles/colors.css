@@ -35,9 +35,9 @@
 
   /* ─── Text ─── */
   --text: #ffffff;
-  --text-muted: #888888;
-  --text-subtle: #666666;
-  --text-ghost: #444444;
+  --text-muted: #b0b0b0; /* AA on --bg */
+  --text-subtle: #9a9a9a; /* AA for small text on --bg */
+  --text-ghost: #7a7a7a;
   --ink: var(--text);
   --ink-soft: var(--text-muted);
   --ink-muted: var(--text-muted);

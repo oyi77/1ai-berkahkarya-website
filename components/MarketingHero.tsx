@@ -8,13 +8,14 @@ interface CTA {
   href: string;
 }
 
-export type Persona = 'pemula' | 'investor';
+export type Persona = 'perusahaan' | 'investor';
 
 interface PersonaCopy {
   title: string;
   description: string;
   ctaPrimary: CTA;
   ctaSecondary: CTA;
+  stats?: Array<{ value: string; label: string }>;
 }
 
 interface Props {
@@ -27,7 +28,8 @@ interface Props {
   liveIndicator: string;
   stats: Array<{ value: string; label: string }>;
   persona?: Persona;
-  personaCopy?: { pemula: PersonaCopy; investor: PersonaCopy };
+  personaCopy?: { perusahaan: PersonaCopy; investor: PersonaCopy };
+  screenshot?: { src: string; alt: string; caption: string };
   onPersonaChange?: (persona: Persona) => void;
 }
 
@@ -54,17 +56,19 @@ export default function MarketingHero({
   ctaSecondary,
   liveIndicator,
   stats,
-  persona = 'pemula',
+  persona = 'perusahaan',
   personaCopy,
   onPersonaChange,
+  screenshot,
 }: Props) {
   const activeCopy =
     personaCopy && personaCopy[persona]
       ? personaCopy[persona]
       : { title, description, ctaPrimary, ctaSecondary };
+  const activeStats = ('stats' in activeCopy && activeCopy.stats) || stats;
   const toggleLabels: Record<Persona, string> = locale === 'id'
-    ? { pemula: 'Pemula', investor: 'Investor' }
-    : { pemula: 'Beginner', investor: 'Investor' };
+    ? { perusahaan: 'Untuk Perusahaan', investor: 'Untuk Investor' }
+    : { perusahaan: 'For Business', investor: 'For Investors' };
   return (
     <section className={styles.section} aria-labelledby="marketing-hero-title">
       <div className={styles.wrap}>
@@ -76,11 +80,11 @@ export default function MarketingHero({
           >
             <button
               type="button"
-              className={`${styles.personaBtn} ${persona === 'pemula' ? styles.personaBtnActive : ''}`}
-              aria-pressed={persona === 'pemula'}
-              onClick={() => onPersonaChange?.('pemula')}
+              className={`${styles.personaBtn} ${persona === 'perusahaan' ? styles.personaBtnActive : ''}`}
+              aria-pressed={persona === 'perusahaan'}
+              onClick={() => onPersonaChange?.('perusahaan')}
             >
-              {toggleLabels.pemula}
+              {toggleLabels.perusahaan}
             </button>
             <button
               type="button"
@@ -116,8 +120,15 @@ export default function MarketingHero({
           </a>
         </div>
 
+        {screenshot && (
+          <figure className={styles.shot}>
+            <img src={screenshot.src} alt={screenshot.alt} loading="eager" />
+            <figcaption>{screenshot.caption}</figcaption>
+          </figure>
+        )}
+
         {/* Credibility strip — frameworks the founder contributes to */}
-        <ul className={styles.trustStrip} aria-label="Built by contributors of">
+        <ul className={styles.trustStrip} aria-label={locale === 'id' ? 'Framework yang dikontribusi founder' : 'Frameworks the founder contributes to'}>
           {['Next.js', 'Vue.js', 'Prisma', 'trpc'].map((fw) => (
             <li key={fw} className={styles.trustItem}>{fw}</li>
           ))}
@@ -135,7 +146,7 @@ export default function MarketingHero({
           </span>
 
           <div className={styles.statsRow}>
-            {stats.map((stat) => (
+            {activeStats.map((stat) => (
               <div key={stat.label} className={styles.stat}>
                 <span className={styles.statValue}>{stat.value}</span>
                 <span className={styles.statLabel}>{stat.label}</span>

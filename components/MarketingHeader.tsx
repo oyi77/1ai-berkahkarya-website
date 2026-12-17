@@ -14,9 +14,10 @@ interface NavItem {
 
 const navLinks: NavItem[] = [
   { slug: '#produk', id: 'Produk', en: 'Products' },
+  { slug: '#kemampuan', id: 'Kemampuan', en: 'Capabilities' },
+  { slug: '#operasi', id: 'Operasi', en: 'Operations' },
   { slug: '#cerita', id: 'Cerita', en: 'Story' },
-  { slug: '#tentang', id: 'Tentang', en: 'About' },
-  { slug: '#visi', id: 'Visi & Misi', en: 'Vision' },
+  { slug: '/pricing', id: 'Harga', en: 'Pricing' },
 ];
 
 export default function MarketingHeader() {
@@ -75,7 +76,7 @@ export default function MarketingHeader() {
             className={styles.ctaBtn}
             onClick={() => trackCTAClick('nav_contact', '/contact')}
           >
-            {locale === 'id' ? 'Konsultasi →' : 'Consult →'}
+            {locale === 'id' ? 'Jadwalkan Demo →' : 'Book a Demo →'}
           </a>
           <button
             className={`${styles.menuBtn} ${mobileOpen ? styles.menuOpen : ''}`}
@@ -100,7 +101,7 @@ export default function MarketingHeader() {
           ))}
           <li>
             <a href={`/${locale}/contact`} className={styles.mobileCta}>
-              {locale === 'id' ? 'Konsultasi →' : 'Consult →'}
+              {locale === 'id' ? 'Jadwalkan Demo →' : 'Book a Demo →'}
             </a>
           </li>
         </ul>
