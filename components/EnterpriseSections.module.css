@@ -1,22 +1,64 @@
-.section { border-bottom: 1px solid var(--rule); background: var(--paper); }
-.wrap { max-width: var(--container-xl); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6rem) var(--section-px); }
-.eyebrow { display:block; font-family:var(--font-mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--text-subtle); margin-bottom:var(--space-5); }
-.title { font-family:var(--font-heading); font-size:clamp(1.75rem,3.5vw,2.5rem); font-weight:600; letter-spacing:-.03em; line-height:1.1; color:var(--ink); margin:0 0 var(--space-5); max-width:26ch; }
-.subtitle { font-size:var(--text-lg); color:var(--text-muted); line-height:1.6; max-width:60ch; margin:0 0 var(--space-8); }
-.grid2 { display:grid; grid-template-columns:repeat(2,1fr); gap:var(--space-5); margin-bottom:var(--space-7); }
-.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-5); }
-@media (max-width:900px){ .grid3{grid-template-columns:repeat(2,1fr);} }
-@media (max-width:640px){ .grid2,.grid3{grid-template-columns:1fr;} }
-.card { border:1px solid var(--rule-strong); border-radius:var(--radius-lg); overflow:hidden; background:var(--bg-elevated); }
-.shot { display:block; width:100%; height:auto; border-bottom:1px solid var(--rule); }
-.cardBody { padding:var(--space-6); }
-.plainCard { display:block; border:1px solid var(--rule); border-radius:var(--radius-lg); padding:var(--space-6); background:var(--bg-elevated); text-decoration:none; }
-a.plainCard:hover { border-color:var(--rule-strong); }
-.category { display:block; font-family:var(--font-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--text-subtle); margin-bottom:var(--space-3); }
-.cardTitle { font-family:var(--font-heading); font-size:var(--text-xl); font-weight:600; color:var(--ink); margin:0 0 var(--space-3); }
-.cardDesc { color:var(--text-muted); line-height:1.65; margin:0 0 var(--space-4); }
-.highlight { font-family:var(--font-mono); font-size:.8rem; color:var(--text-subtle); margin:0 0 var(--space-4); }
-.link { color:var(--ink); font-weight:500; text-decoration:underline; text-underline-offset:4px; }
-.stepsTitle { font-family:var(--font-heading); font-size:var(--text-2xl); font-weight:600; color:var(--ink); margin:var(--space-8) 0 var(--space-5); }
-.steps { list-style:none; padding:0; margin:0 0 var(--space-7); display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space-5); }
-@media (max-width:800px){ .steps{grid-template-columns:1fr;} }
+/* Enterprise homepage sections. One section rhythm, one title size,
+   the global .eyebrow, and one light band (operations) so a long dark
+   page has a landmark instead of seven identical black panels. */
+
+.section { border-bottom: 1px solid var(--rule); background: var(--bg); }
+.wrap { max-width: var(--container-xl); margin: 0 auto; padding: var(--section-py) var(--section-px); }
+.title { font-family: var(--font-heading); font-size: var(--title-section); font-weight: 600; letter-spacing: -.03em; line-height: 1.1; color: var(--ink); margin: 0 0 var(--space-5); max-width: 26ch; }
+.subtitle { font-size: var(--text-lg); color: var(--text-muted); line-height: 1.6; max-width: 60ch; margin: 0 0 var(--space-8); }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); margin-bottom: var(--space-7); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+@media (max-width: 900px) { .grid3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+/* ── Light proof band ──────────────────────────────────────────────
+   The audit parked this in Phase C, but it turned out clean to do
+   here: these sections already read every colour from tokens, so
+   re-scoping the tokens is the whole implementation. Operations is
+   the right candidate — it's the trust argument, and light is the
+   dialect procurement reads as auditable. The amber darkens to
+   #7c5106 (6.13:1 on the paper) because #e8a33d would fail AA here. */
+.light {
+  --bg: #f4f1ea;
+  --bg-elevated: #fffdf8;
+  --ink: #171512;
+  --text: #171512;
+  --text-muted: #4f4a42;
+  --text-subtle: #6b6459;
+  --rule: #ddd6c8;
+  --rule-strong: #c9c0ac;
+  --accent: #7c5106;
+  --accent-hover: #6a4505;
+  --accent-ink: #fffdf8;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Flagship product card. The whole card is the target, via the one
+   real link stretched over it, instead of underlined text with no
+   padding being the only clickable thing. */
+.card { position: relative; border: 1px solid var(--rule-strong); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-elevated); transition: border-color .2s ease; }
+.card:hover { border-color: var(--accent); }
+.shot { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--rule); }
+.cardBody { padding: var(--space-6); }
+.plainCard { display: block; border: 1px solid var(--rule); border-radius: var(--radius-lg); padding: var(--space-6); background: var(--bg-elevated); text-decoration: none; transition: border-color .2s ease; }
+a.plainCard:hover { border-color: var(--accent); }
+.category { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: var(--space-3); }
+.liveDot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent); }
+.cardTitle { font-family: var(--font-heading); font-size: var(--title-card); font-weight: 600; color: var(--ink); margin: 0 0 var(--space-3); }
+.cardDesc { color: var(--text-muted); line-height: 1.65; margin: 0 0 var(--space-4); }
+.highlight { font-family: var(--font-mono); font-size: .8rem; color: var(--text-subtle); margin: 0 0 var(--space-4); }
+
+/* Links get a real hit area (44px) and the accent, which is one of
+   the few jobs the accent is allowed to do. */
+.link { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) 0; color: var(--accent); font-weight: 600; text-decoration: none; }
+.link:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
+.stretched::after { content: ''; position: absolute; inset: 0; }
+.card:focus-within { border-color: var(--accent); }
+
+/* Operations numerals replace emoji: mono, amber, same everywhere. */
+.numeral { display: block; font-family: var(--font-mono); font-size: .8125rem; font-weight: 600; letter-spacing: .08em; color: var(--accent); margin-bottom: var(--space-4); }
+
+.stepsTitle { font-family: var(--font-heading); font-size: var(--text-2xl); font-weight: 600; color: var(--ink); margin: var(--space-8) 0 var(--space-5); }
+.steps { list-style: none; padding: 0; margin: 0 0 var(--space-5); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+@media (max-width: 800px) { .steps { grid-template-columns: 1fr; } }

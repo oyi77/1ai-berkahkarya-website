@@ -13,25 +13,15 @@
   position: relative;
   max-width: var(--container-xl);
   margin: 0 auto;
-  padding: clamp(5rem, 11vw, 9rem) var(--section-px) clamp(4rem, 8vw, 7rem);
+  padding: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem)) var(--section-px) var(--section-py);
 }
 
-/* Eyebrow — plain uppercase mono, no pill, no border, no fill */
-.eyebrow {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-subtle);
-  margin-bottom: var(--space-6);
-}
+/* Eyebrow comes from the global .eyebrow — one style site-wide. */
 
 /* Title — restrained weight, tight but readable leading */
 .title {
   font-family: var(--font-heading);
-  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-size: var(--title-hero);
   font-weight: 600;
   color: var(--ink);
   margin: 0 0 var(--space-6);
@@ -41,9 +31,13 @@
 }
 
 /* Emphasised word — italic only, no gradient */
+/* A designed serif italic, not the browser's synthesized oblique.
+   Plex Serif italic 400 is self-hosted; this is its one big moment. */
 .titleEm {
+  font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
 .description {
@@ -73,20 +67,26 @@
   font-size: var(--text-sm);
   font-weight: 500;
   padding: 12px 22px;
+  min-height: 48px;
   border-radius: var(--radius-md);
   text-decoration: none;
   transition: background 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
 
+/* Was white with a white hover, so the main CTA gave no feedback at
+   all — and the global a:hover would have painted its label the
+   accent colour too. */
 .btnPrimary {
-  background: var(--ink);
-  color: var(--bg);
-  border: 1px solid var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  font-weight: 600;
 }
 
 .btnPrimary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
+  color: var(--accent-ink);
 }
 
 .btnSecondary {
@@ -97,7 +97,8 @@
 
 .btnSecondary:hover {
   background: var(--glass-bg-hover);
-  border-color: var(--ink);
+  border-color: var(--accent);
+  color: var(--ink);
 }
 
 
@@ -151,10 +152,12 @@
 }
 
 .liveDot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
+  flex: none;
   border-radius: 50%;
-  background: var(--verification);
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-subtle);
   animation: livePulse 2.4s ease-in-out infinite;
 }
 
@@ -166,7 +169,7 @@
 .statsRow {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-8);
+  gap: var(--space-6) var(--space-9);
 }
 
 .stat {
@@ -175,11 +178,12 @@
   gap: 4px;
 }
 
+/* The proof numbers are allowed to be a landmark. */
 .statValue {
   font-family: var(--font-heading);
-  font-size: var(--text-2xl);
+  font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 600;
-  color: var(--ink);
+  color: var(--accent);
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
@@ -210,7 +214,8 @@
   color: var(--ink-muted);
   background: transparent;
   border: none;
-  padding: 7px 16px;
+  padding: 7px 18px;
+  min-height: 44px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
@@ -220,13 +225,16 @@
   color: var(--ink);
 }
 
+/* Was rgba(255,255,255,.04): in the audit screenshot you couldn't
+   reliably tell which persona you were on. */
 .personaBtnActive {
-  background: var(--glass-bg-hover);
-  color: var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .personaBtnActive:hover {
-  color: var(--ink);
+  color: var(--accent-ink);
 }
 
 /* ─── Fade + slide animation for copy switch ─── */
@@ -259,7 +267,16 @@
   }
 
   .statValue {
-    font-size: var(--text-xl);
+    font-size: 1.875rem;
+  }
+
+  .personaToggle {
+    display: flex;
+    width: 100%;
+  }
+
+  .personaBtn {
+    flex: 1;
   }
 
   .ctaRow {
@@ -273,5 +290,5 @@
 }
 
 .shot{margin:0 0 var(--space-9);border:1px solid var(--rule-strong);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-elevated)}
-.shot img{display:block;width:100%;height:auto}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
 .shot figcaption{font-family:var(--font-mono);font-size:.75rem;color:var(--text-subtle);padding:10px 14px;border-top:1px solid var(--rule)}

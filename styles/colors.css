@@ -5,9 +5,14 @@
 
 :root {
   /* ─── Typography ─── */
-  --font-display: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-ui: 'Inter', 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', monospace;
+  /* IBM Plex is self-hosted in public/fonts/ (@font-face in fonts.css,
+     imported by globals.css). Inter/JetBrains Mono were declared here
+     for a long time but never loaded anywhere, so the site rendered in
+     whatever system font the visitor happened to have. */
+  --font-display: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-ui: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* ─── Fluid Type Scale ─── */
   --text-xs: clamp(0.675rem, 0.6rem + 0.375vw, 0.75rem);
@@ -21,6 +26,17 @@
   --text-5xl: clamp(2.75rem, 2rem + 5vw, 4.5rem);
   --text-6xl: clamp(3.25rem, 2.5rem + 6vw, 5.5rem);
   --text-7xl: clamp(3.75rem, 3rem + 7vw, 6.5rem);
+
+  /* ─── One scale for the marketing site (PR 2) ───
+     The homepage hero is the largest type on the site. Inner page
+     titles sit below it, and every section title is the same size
+     no matter which generation of component renders it. Before this,
+     Ecosystem capped at 4.5rem and out-shouted the 4rem hero. */
+  --title-hero: clamp(2.25rem, 5.5vw, 4rem);
+  --title-page: clamp(2.125rem, 4.5vw, 3.25rem);
+  --title-section: clamp(1.75rem, 3.5vw, 2.5rem);
+  --title-card: 1.1875rem;
+  --header-h: 64px;
 
   /* ─── Dark Palette ─── */
   --bg: #0a0a0a;
@@ -44,11 +60,32 @@
   --ink-subtle: var(--text-subtle);
   --ink-ghost: var(--text-ghost);
 
-  /* ─── Accent: single neutral ember (Framer restraint) ─── */
-  --accent: #f1f1ef;
-  --accent-hover: #ffffff;
-  --accent-glow: rgba(241, 241, 239, 0.1);
-  --accent-subtle: rgba(241, 241, 239, 0.06);
+  /* ─── Accent: one warm amber, used with discipline ───
+     PR 2 choice, easy to swap: change these four values and nothing else.
+     Amber stays distinct from the colour inside the product screenshots
+     (Marketplace green, payment purple, AdForge cyan, Content violet),
+     where a teal would have merged into the screenshots instead of
+     framing them. It also continues the gold already in this file
+     (--brand-gold) rather than importing a new identity, just softer
+     and less saturated than #F59E0B.
+     Contrast: 9.18:1 on --bg #0a0a0a (AA for small text), and
+     8.59:1 for --accent-ink text sitting on the amber.
+     Jobs it is allowed to do: primary CTA, active state, links, the
+     live dot, key proof numbers, focus ring. Not decoration.
+
+     Why a straight token swap is safe here (checked with grep, PR 2):
+     every landing page overrides --accent on its own wrapper
+     (components/landing/LP*.module.css, _lp-base), so LP pages keep
+     their own palettes untouched. The aliases below that point at
+     --accent (--margin-red, --teal-primary, --color-primary,
+     --gradient-primary, --track-color, --border-focus) were already
+     only doing accent jobs — buttons, dots, links, badges, focus —
+     they were just doing them in white. */
+  --accent: #e8a33d;
+  --accent-hover: #f2b45c;
+  --accent-ink: #1a1206;
+  --accent-glow: rgba(232, 163, 61, 0.14);
+  --accent-subtle: rgba(232, 163, 61, 0.08);
   --color-primary: var(--accent);
   --color-primary-hover: var(--accent-hover);
   --color-primary-glow: var(--accent-glow);
@@ -138,9 +175,11 @@
   --space-16: 16rem;    /* 256px */
 
   /* Section Padding — Generous */
-  --section-py: clamp(5rem, 10vw, 10rem);
+  /* One vertical rhythm. The old 10vw/10rem cap is what left ~300px of
+     empty black on pricing; the newer sections already used this. */
+  --section-py: clamp(3.5rem, 8vw, 6rem);
   --section-px: clamp(1.5rem, 5vw, 4rem);
-  --section-py-mobile: clamp(3rem, 6vw, 5rem);
+  --section-py-mobile: clamp(2.75rem, 10vw, 3.5rem);
   --section-px-mobile: var(--space-4);
 
   /* Container */
@@ -268,8 +307,8 @@
 
 /* ─── Selection ─── */
 ::selection {
-  background: var(--border);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ─── Keyframe Animations ─── */

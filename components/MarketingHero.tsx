@@ -96,7 +96,7 @@ export default function MarketingHero({
             </button>
           </div>
         )}
-        <span className={styles.eyebrow}>{eyebrow}</span>
+        <span className="eyebrow">{eyebrow}</span>
         <h1
           id="marketing-hero-title"
           className={styles.title}
@@ -122,7 +122,7 @@ export default function MarketingHero({
 
         {screenshot && (
           <figure className={styles.shot}>
-            <img src={screenshot.src} alt={screenshot.alt} loading="eager" />
+            <img src={screenshot.src} alt={screenshot.alt} width={1440} height={900} loading="eager" fetchPriority="high" />
             <figcaption>{screenshot.caption}</figcaption>
           </figure>
         )}
@@ -142,7 +142,7 @@ export default function MarketingHero({
         <div className={styles.statsBlock}>
           <span className={styles.liveChip}>
             <span className={styles.liveDot} aria-hidden="true" />
-            {liveIndicator}
+            {liveIndicator.replace(/^[●•]\s*/, '')}
           </span>
 
           <div className={styles.statsRow}>

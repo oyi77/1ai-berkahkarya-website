@@ -49,7 +49,7 @@ export function FlagshipProducts({
   return (
     <section className={styles.section} id="produk" aria-labelledby="flagship-title">
       <div className={styles.wrap}>
-        <span className={styles.eyebrow}>{isId ? 'PRODUK UNGGULAN' : 'FLAGSHIP PRODUCTS'}</span>
+        <span className="eyebrow">{isId ? 'PRODUK UNGGULAN' : 'FLAGSHIP PRODUCTS'}</span>
         <h2 id="flagship-title" className={styles.title}>
           {isId ? 'Empat produk yang paling relevan untuk perusahaan' : 'The four products that matter most to companies'}
         </h2>
@@ -66,11 +66,14 @@ export function FlagshipProducts({
                   src={item.shot}
                   alt={`${item.name} dashboard`}
                   className={styles.shot}
+                  width={1440}
+                  height={900}
                   loading="lazy"
                 />
               )}
               <div className={styles.cardBody}>
                 <span className={styles.category}>
+                  {item.status === 'live' && <span className={styles.liveDot} aria-hidden="true" />}
                   {item.category} · {item.status === 'live' ? 'LIVE' : item.status.toUpperCase()}
                 </span>
                 <h3 className={styles.cardTitle}>{item.name}</h3>
@@ -82,7 +85,7 @@ export function FlagshipProducts({
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.link}
+                  className={`${styles.link} ${styles.stretched}`}
                   onClick={() => trackCTAClick('flagship', item.url)}
                 >
                   {isId ? 'Buka demo live' : 'Open live demo'} →
@@ -162,13 +165,14 @@ const OPERATIONS = {
 export function Operations({ locale }: { locale: Locale }) {
   const c = OPERATIONS[locale];
   return (
-    <section className={styles.section} id="operasi" aria-labelledby="operations-title">
+    <section className={`${styles.section} ${styles.light}`} id="operasi" aria-labelledby="operations-title">
       <div className={styles.wrap}>
-        <span className={styles.eyebrow}>{c.eyebrow}</span>
+        <span className="eyebrow">{c.eyebrow}</span>
         <h2 id="operations-title" className={styles.title}>{c.title}</h2>
         <div className={styles.grid2}>
-          {c.cards.map((card) => (
+          {c.cards.map((card, i) => (
             <article key={card.title} className={styles.plainCard}>
+              <span className={styles.numeral} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h3 className={styles.cardTitle}>{card.title}</h3>
               <p className={styles.cardDesc}>{card.desc}</p>
             </article>
@@ -178,7 +182,7 @@ export function Operations({ locale }: { locale: Locale }) {
         <ol className={styles.steps}>
           {c.steps.map((step, i) => (
             <li key={step.title} className={styles.plainCard}>
-              <span className={styles.category}>{String(i + 1).padStart(2, '0')}</span>
+              <span className={styles.numeral} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h4 className={styles.cardTitle}>{step.title}</h4>
               <p className={styles.cardDesc}>{step.desc}</p>
             </li>
@@ -238,18 +242,19 @@ export function Capabilities({ locale }: { locale: Locale }) {
   return (
     <section className={styles.section} id="kemampuan" aria-labelledby="capabilities-title">
       <div className={styles.wrap}>
-        <span className={styles.eyebrow}>{isId ? 'KEMAMPUAN' : 'CAPABILITIES'}</span>
+        <span className="eyebrow">{isId ? 'KEMAMPUAN' : 'CAPABILITIES'}</span>
         <h2 id="capabilities-title" className={styles.title}>
           {isId ? 'Yang bisa kami bangun untuk perusahaan Anda' : 'What we can build for your company'}
         </h2>
         <div className={styles.grid3}>
-          {CAPABILITIES.map((cap) => (
+          {CAPABILITIES.map((cap, i) => (
             <a
               key={cap.service}
               href={`/${locale}/lp/${cap.service}/1/`}
               className={styles.plainCard}
               onClick={() => trackCTAClick('capability', cap.service)}
             >
+              <span className={styles.numeral} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h3 className={styles.cardTitle}>{cap[locale].name}</h3>
               <p className={styles.cardDesc}>{cap[locale].desc}</p>
               <span className={styles.link}>{isId ? 'Lihat penawaran' : 'See the offer'} →</span>
@@ -283,7 +288,7 @@ export function AcademyCompact({ locale }: { locale: Locale }) {
   return (
     <section className={styles.section} id="academy" aria-labelledby="academy-compact-title">
       <div className={styles.wrap}>
-        <span className={styles.eyebrow}>AI ACADEMY</span>
+        <span className="eyebrow">AI ACADEMY</span>
         <h2 id="academy-compact-title" className={styles.title}>
           {isId ? 'Kami juga mengajarkan cara kerjanya' : 'We also teach how it works'}
         </h2>
