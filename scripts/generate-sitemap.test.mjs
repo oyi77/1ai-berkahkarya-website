@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
@@ -29,13 +29,14 @@ function runFixture(setup) {
   writeFileSync(join(root, 'public', '_redirects'), '');
   setup(root);
   const result = spawnSync(process.execPath, [script], { cwd: root, encoding: 'utf8' });
-  const sitemap = result.status === 0 ? readFileSync(join(root, 'public', 'sitemap.xml'), 'utf8') : null;
+  const sitemap = result.status === 0 ? readFileSync(join(root, 'out', 'sitemap.xml'), 'utf8') : null;
+  const wrotePublic = existsSync(join(root, 'public', 'sitemap.xml'));
   rmSync(root, { recursive: true, force: true });
-  return { result, sitemap };
+  return { result, sitemap, wrotePublic };
 }
 
 test('includes only self-canonical indexable locale pairs, sorted and slash-normalized', () => {
-  const { result, sitemap } = runFixture((root) => {
+  const { result, sitemap, wrotePublic } = runFixture((root) => {
     writeRoute(root, '/id/zeta/', html('/id/zeta/'));
     writeRoute(root, '/en/zeta/', html('/en/zeta/'));
     writeRoute(root, '/id/alpha/', html('/id/alpha/?utm=bad', { canonical: `${SITE}/id/alpha/?utm=bad` }));
@@ -50,6 +51,7 @@ test('includes only self-canonical indexable locale pairs, sorted and slash-norm
   assert.doesNotMatch(sitemap, /alpha/);
   assert.ok(sitemap.indexOf('/dynamic/portfolio-item/') < sitemap.indexOf('/zeta/'));
   assert.doesNotMatch(sitemap, /<lastmod>/);
+  assert.equal(wrotePublic, false, 'build must not rewrite tracked public/sitemap.xml');
 });
 
 test('excludes noindex, meta refresh, and _redirects sources', () => {

@@ -11,3 +11,5 @@ __pycache__/
 *.tsbuildinfo
 legacy_static/
 Kontraktor/
+# Generated into out/ by scripts/generate-sitemap.mjs
+public/sitemap.xml

@@ -97,7 +97,8 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   .filter(Boolean)
   .join('\n')}\n</urlset>\n`;
 
-writeFileSync(join(rootDir, 'public/sitemap.xml'), xml);
+// Build output only: writing public/sitemap.xml dirtied every checkout,
+// and Next has already copied public/ into out/ by the time this runs.
 writeFileSync(join(rootDir, output, 'sitemap.xml'), xml);
 const count = (xml.match(/<url>/g) || []).length;
 console.log(`Generated sitemap with ${count} URLs from ${join(rootDir, output)}/.`);
