@@ -101,6 +101,8 @@ export default function VilonaFxSales3({ locale = 'id' }: { locale?: string }) {
               productId="vilonafx-sales3-lifetime"
               value={PROMO}
               className={s.ctaPrimary}
+              service="vilonafx"
+              lpVariant={3}
             >
               ◆ Kunci Status Lifetime
             </TrackedCTA>
@@ -108,6 +110,8 @@ export default function VilonaFxSales3({ locale = 'id' }: { locale?: string }) {
               href={CHANNEL}
               productName="VilonaFX - Sales3 - Channel"
               productId="vilonafx-sales3-channel"
+              service="vilonafx"
+              lpVariant={3}
               variant="secondary"
               className={s.ctaSecondary}
             >
@@ -193,6 +197,8 @@ export default function VilonaFxSales3({ locale = 'id' }: { locale?: string }) {
             productId="vilonafx-sales3-lifetime"
             value={PROMO}
             className={s.ctaPrimary}
+            service="vilonafx"
+            lpVariant={3}
           >
             ◆ Kunci Status Lifetime
           </TrackedCTA>
@@ -203,6 +209,8 @@ export default function VilonaFxSales3({ locale = 'id' }: { locale?: string }) {
           href={TELEGRAM_CHAT}
           productName="VilonaFX - Sales3 - Telegram Float"
           productId="vilonafx-sales3-tg-float"
+          service="vilonafx"
+          lpVariant={3}
           variant="secondary"
           className={s.tgFloat}
         >

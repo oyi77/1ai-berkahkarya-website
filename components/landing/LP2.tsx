@@ -38,6 +38,8 @@ export default function LP2({ locale = 'id' }: { locale?: string }) {
                 className={b.btnPrimary}
                 productName="AI Video Studio - LP2 Hero"
                 productId="ai-video-studio-lp2"
+                service="ai-video-studio"
+                lpVariant={2}
               >
                 {locale === 'en' ? '😱 See For Yourself' : '😱 Buktiin Sendiri'}
               </TrackedCTA>
@@ -108,6 +110,8 @@ export default function LP2({ locale = 'id' }: { locale?: string }) {
               className={b.btnPrimary}
               productName="AI Video Studio - LP2 Footer"
               productId="ai-video-studio-lp2-footer"
+              service="ai-video-studio"
+              lpVariant={2}
             >
               {locale === 'en' ? "😱 OK, I'll Try" : '😱 Oke, Gue Coba'}
             </TrackedCTA>

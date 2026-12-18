@@ -48,6 +48,8 @@ export default function LP2({ locale = 'id' }: { locale?: string }) {
                 className={b.btnPrimary}
                 productName="Jasa Konstruksi - LP2 Hero"
                 productId="jasa-konstruksi-lp2-hero"
+                service="jasa-konstruksi"
+                lpVariant={2}
               >
                 {locale === 'en' ? 'Consult Now' : 'Konsultasi Sekarang'}
               </TrackedCTA>
@@ -176,6 +178,8 @@ export default function LP2({ locale = 'id' }: { locale?: string }) {
               className={b.btnPrimary}
               productName="Jasa Konstruksi - LP2 Footer"
               productId="jasa-konstruksi-lp2-footer"
+              service="jasa-konstruksi"
+              lpVariant={2}
             >
               {locale === 'en' ? 'Yes, I Want a Free Consultation' : 'Ya, Saya Mau Konsultasi Gratis'}
             </TrackedCTA>

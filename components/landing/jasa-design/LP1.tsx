@@ -42,6 +42,8 @@ export default function JasaDesignLP1({ locale = 'id' }: { locale?: string }) {
                 className={b.btnPrimary}
                 productName="Jasa Design - LP1 Hero"
                 productId="jasa-design-lp1-hero"
+                service="jasa-design"
+                lpVariant={1}
               >
                 {locale === 'en' ? 'Free Consultation' : 'Konsultasi Gratis'}
               </TrackedCTA>
@@ -137,6 +139,8 @@ export default function JasaDesignLP1({ locale = 'id' }: { locale?: string }) {
               className={b.btnPrimary}
               productName="Jasa Design - LP1 Footer"
               productId="jasa-design-lp1-footer"
+              service="jasa-design"
+              lpVariant={1}
             >
               {locale === 'en' ? 'Free Consultation' : 'Konsultasi Gratis'}
             </TrackedCTA>

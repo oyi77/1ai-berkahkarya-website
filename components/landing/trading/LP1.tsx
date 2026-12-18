@@ -44,6 +44,8 @@ export default function TradingLP1({ locale = 'id' }: { locale?: string }) {
                 className={b.btnPrimary}
                 productName="Algorithmic Trading - LP1 Hero"
                 productId="algorithmic-trading-lp1"
+                service="trading"
+                lpVariant={1}
               >
                 {locale === 'en' ? '💬 Consult Now' : '💬 Konsultasi Sekarang'}
               </TrackedCTA>
@@ -156,6 +158,8 @@ export default function TradingLP1({ locale = 'id' }: { locale?: string }) {
               className={b.btnPrimary}
               productName="Algorithmic Trading - LP1 Footer"
               productId="algorithmic-trading-lp1-footer"
+              service="trading"
+              lpVariant={1}
             >
               {locale === 'en' ? '🚀 Start Now' : '🚀 Mulai Sekarang'}
             </TrackedCTA>

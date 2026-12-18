@@ -128,7 +128,7 @@ export default function Layout({
     ]
   } : null;
 
-  // Product JSON-LD for LP pages
+  // Product JSON-LD for LP pages (no aggregateRating: no verified review data)
   const productJsonLd = isLPPage ? {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -149,46 +149,12 @@ export default function Layout({
         "@type": "Organization",
         "name": "BerkahKarya"
       }
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "1250",
-      "bestRating": "5"
     }
   } : null;
 
-  // FAQ JSON-LD for service pages
-  const faqJsonLd = isLPPage ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Apa itu layanan ini?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": fullDescription
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Berapa harga layanan ini?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Hubungi kami untuk informasi harga terbaik. Kami menawarkan harga kompetitif dengan kualitas terjamin."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Bagaimana cara memulai?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Klik tombol 'Hubungi Kami' atau WhatsApp untuk konsultasi gratis. Tim kami siap membantu Anda 24/7."
-        }
-      }
-    ]
-  } : null;
+  // FAQ JSON-LD omitted by default: generic placeholder answers violate
+  // Google's FAQPage policy. Supply real Q&A via content.jsonLd instead.
+  const faqJsonLd = null;
 
   return (
     <>

@@ -42,6 +42,8 @@ export default function JasaKonstruksiLP1({ locale = 'id' }: { locale?: string }
                 className={b.btnPrimary}
                 productName="Jasa Konstruksi - LP1 Hero"
                 productId="jasa-konstruksi-lp1-hero"
+                service="jasa-konstruksi"
+                lpVariant={1}
               >
                 {locale === 'en' ? 'Free Consultation' : 'Konsultasi Gratis'}
               </TrackedCTA>
@@ -142,6 +144,8 @@ export default function JasaKonstruksiLP1({ locale = 'id' }: { locale?: string }
               className={b.btnPrimary}
               productName="Jasa Konstruksi - LP1 Footer"
               productId="jasa-konstruksi-lp1-footer"
+              service="jasa-konstruksi"
+              lpVariant={1}
             >
               {locale === 'en' ? 'Free Consultation' : 'Konsultasi Gratis'}
             </TrackedCTA>

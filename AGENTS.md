@@ -16,9 +16,8 @@ Every task follows this sequence. No exceptions.
 Full details: `~/.1ai/core/PROCESS.md` (auto-injected by hooks)
 
 ## This repo
-[One sentence: what this repo does]
 Stack: Next.js / TypeScript
-Domain: [what this repo is responsible for]
+Domain: Static-export bilingual website for Berkah Karya Digital Marketing & Agency (Indonesian/English), deployed to Cloudflare Pages at `berkahkarya.org`.
 
 ## Rules — thin loader, no submodule
 Rules are NOT vendored into this repo. This repo does NOT need a rules submodule.
@@ -49,12 +48,16 @@ Do NOT add the rules repo as a git submodule. Update rules centrally, then run/s
 ## Hard rules
 1. Read code before writing code.
 2. No completion claim without literal receipt.
-3. Compile/test/use like a real user before claiming work is ready.
+3. Compile/test/use like a real user before claiming done.
 4. Task must match this repo domain.
 5. Run GATE.md before commit/PR.
 
 ## Repo-specific conventions
-- [add conventions specific to this repo]
+- SEO & sitemap are dynamically generated from `out/` output (scripts/generate-sitemap.mjs), not hand-maintained.
+- Product JSON-LD omits hardcoded aggregateRating/reviewCount and placeholder FAQPage to avoid Google policy violations.
+- TrackedCTA attribution uses explicit service/lpVariant props only; productName regex fallback removed.
+- Scalev checkout supports tier preselection via `?tier=<value>`; no hardcoded variant map.
+- All conversions tracked across WhatsApp/Telegram (lead) and Scalev/checkout (purchase) using GA4/Meta/TikTok CAPI via GTM server-side.
 
 ## Commands
 - Dev:   `npm run dev`
