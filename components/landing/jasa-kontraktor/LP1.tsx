@@ -294,6 +294,8 @@ export default function JasaKontraktorLP1({ locale = 'id' }: { locale?: string }
                 href="https://wa.me/6285732740006"
                 className={s.btnPrimary}
                 productName="Jasa Kontraktor - Hero"
+                service="jasa-kontraktor"
+                lpVariant={1}
               >
                 {'\u{1F4AC}'} Konsultasi Gratis Sekarang
               </TrackedCTA>
@@ -414,6 +416,8 @@ export default function JasaKontraktorLP1({ locale = 'id' }: { locale?: string }
                       href="https://wa.me/6285732740006"
                       className={s.btnPrimary}
                       productName={`Jasa Kontraktor - ${pkg.name}`}
+                      service="jasa-kontraktor"
+                      lpVariant={1}
                     >
                       {'\u{1F4AC}'} Konsultasi Sekarang
                     </TrackedCTA>
@@ -570,6 +574,8 @@ export default function JasaKontraktorLP1({ locale = 'id' }: { locale?: string }
                 href="https://wa.me/6285732740006?text=Halo%20BerkahKarya%20Kontraktor%20-%20saya%20minta%20contoh%20RAB%20lengkap%20seperti%20proyek%20Rp%20413%20juta.%20Terima%20kasih."
                 className={s.btnPrimary}
                 productName="Jasa Kontraktor - RAB Contoh"
+                service="jasa-kontraktor"
+                lpVariant={1}
               >
                 {'\u{1F4AC}'} Minta Contoh RAB Lengkap
               </TrackedCTA>
@@ -630,6 +636,8 @@ export default function JasaKontraktorLP1({ locale = 'id' }: { locale?: string }
                 href="https://wa.me/6285732740006"
                 className={s.btnPrimary}
                 productName="Jasa Kontraktor - Timeline Detail"
+                service="jasa-kontraktor"
+                lpVariant={1}
               >
                 {'\u{1F4AC}'} Minta RAB & Timeline Detail
               </TrackedCTA>
@@ -682,6 +690,8 @@ export default function JasaKontraktorLP1({ locale = 'id' }: { locale?: string }
                   href="https://wa.me/6285732740006?text=Halo%20BerkahKarya%20Kontraktor%20-%20saya%20mau%20konsultasi%20gratis%20soal%20bangun%20rumah/renovasi.%20Mohon%20info%20kak."
                   className={s.btnPrimary}
                   productName="Jasa Kontraktor - CTA Konsultasi"
+                  service="jasa-kontraktor"
+                  lpVariant={1}
                 >
                   {'\u{1F4AC}'} Konsultasi Gratis via WhatsApp
                 </TrackedCTA>
@@ -740,6 +750,8 @@ export default function JasaKontraktorLP1({ locale = 'id' }: { locale?: string }
                 href="https://wa.me/6285732740006"
                 className={s.btnPrimary}
                 productName="Jasa Kontraktor - Final CTA"
+                service="jasa-kontraktor"
+                lpVariant={1}
               >
                 {'\u{1F4AC}'} Konsultasi Gratis Sekarang
               </TrackedCTA>

@@ -41,6 +41,8 @@ export default function LP4({ locale = 'id' }: { locale?: string }) {
                 className={b.btnPrimary}
                 productName="AI Video Studio - LP4 Hero"
                 productId="ai-video-studio-lp4"
+                service="ai-video-studio"
+                lpVariant={4}
               >
                 {locale === 'en' ? '⚡ Want It Easy' : '⚡ Mau Yang Gampang'}
               </TrackedCTA>
@@ -124,6 +126,8 @@ export default function LP4({ locale = 'id' }: { locale?: string }) {
               className={b.btnPrimary}
               productName="AI Video Studio - LP4 Footer"
               productId="ai-video-studio-lp4-footer"
+              service="ai-video-studio"
+              lpVariant={4}
             >
               {locale === 'en' ? '⚡ Upload Now' : '⚡ Upload Sekarang'}
             </TrackedCTA>

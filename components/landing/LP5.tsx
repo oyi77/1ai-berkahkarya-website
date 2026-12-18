@@ -39,6 +39,8 @@ export default function LP5({ locale = 'id' }: { locale?: string }) {
                 className={b.btnPrimary}
                 productName="AI Video Studio - LP5 Hero"
                 productId="ai-video-studio-lp5"
+                service="ai-video-studio"
+                lpVariant={5}
               >
                 {locale === 'en' ? '🚀 Upgrade Your Workflow' : '🚀 Upgrade Cara Kerja'}
               </TrackedCTA>
@@ -122,6 +124,8 @@ export default function LP5({ locale = 'id' }: { locale?: string }) {
               className={b.btnPrimary}
               productName="AI Video Studio - LP5 Footer"
               productId="ai-video-studio-lp5-footer"
+              service="ai-video-studio"
+              lpVariant={5}
             >
               {locale === 'en' ? '🚀 Start Now' : '🚀 Mulai Sekarang'}
             </TrackedCTA>

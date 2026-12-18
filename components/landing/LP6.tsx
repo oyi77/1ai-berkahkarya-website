@@ -41,6 +41,8 @@ export default function LP6({ locale = 'id' }: { locale?: string }) {
                 className={b.btnPrimary}
                 productName="AI Video Studio - LP6 Hero"
                 productId="ai-video-studio-lp6"
+                service="ai-video-studio"
+                lpVariant={6}
               >
                 {locale === 'en' ? '⭐ I Want Results Like This' : '⭐ Mau Hasil Kayak Gini'}
               </TrackedCTA>
@@ -161,6 +163,8 @@ export default function LP6({ locale = 'id' }: { locale?: string }) {
               className={b.btnPrimary}
               productName="AI Video Studio - LP6 Footer"
               productId="ai-video-studio-lp6-footer"
+              service="ai-video-studio"
+              lpVariant={6}
             >
               {locale === 'en' ? '⭐ Try Free Now' : '⭐ Coba Gratis Sekarang'}
             </TrackedCTA>
