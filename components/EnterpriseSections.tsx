@@ -1,19 +1,162 @@
 'use client';
 
 /**
- * Enterprise homepage sections: flagship products, operations/trust,
- * a short capabilities list, and a compact Academy strip.
+ * Enterprise homepage sections: the company film, flagship products,
+ * operations/trust, a short capabilities list, and a compact Academy strip.
  *
  * Copy rule: no invented proof. Every number here already exists in the
  * repo (product data, LP metadata, contact data) or is derived from the
  * products array by the homepage.
  */
 
+import { useRef, useState } from 'react';
 import { trackCTAClick } from '@/lib/tracking';
 import type { SaasProduct } from '@/data/ecosystem-saas';
 import styles from './EnterpriseSections.module.css';
 
 type Locale = 'id' | 'en';
+
+/* ── Company film ────────────────────────────────────────────────────────
+   The 42-second voiced film (Indonesian narration, burned-in Indonesian
+   captions) sits between the hero and the flagship cards: the hero makes
+   the claim, the film shows it, and the cards below are the clickable
+   detail the film ends on. It shows for both personas — the company /
+   investor toggle only rewrites hero copy, and "11 of 13 live, auditable
+   operations" is the same proof either reader came for.
+
+   No autoplay, muted or otherwise: preload="none" behind a real poster,
+   so the 6.4MB file costs nothing until someone chooses it, and the
+   click that starts it is also the consent to hear the narration.
+   Native controls take over from there. Subtitle tracks ship in both
+   languages but default off — the burned captions are already on
+   screen, so turning a VTT track on by default would stack two caption
+   lines; English readers can switch the English track on in the player.
+
+   Deliberately no entrance animation. Reveal and .animate-on-scroll
+   don't check prefers-reduced-motion, and a poster doesn't need to
+   slide in to be noticed. */
+
+const FILM_TRANSCRIPT = {
+  id: [
+    'BerkahKarya — produk AI yang sudah jalan di production.',
+    '11 dari 13 produk. Live sekarang.',
+    'Satu API untuk semua model AI.',
+    '13 gateway pembayaran. Satu integrasi.',
+    'Kampanye dimonitor terus. Anggaran menunggu approval.',
+    'Tidak ada yang tayang tanpa manusia.',
+    'Otomasi yang bisa diaudit. Statusnya apa adanya.',
+    'Demo, pilot terbatas, baru production.',
+    'Kami tidak menjanjikan. Buktinya bisa diklik.',
+  ],
+  en: [
+    'BerkahKarya — AI products already running in production.',
+    '11 of 13 products. Live now.',
+    'One API for every AI model.',
+    '13 payment gateways. One integration.',
+    'Campaigns monitored continuously. Budgets wait for approval.',
+    'Nothing goes live without a human.',
+    'Automation you can audit. Status shown as it is.',
+    'Demo, limited pilot, then production.',
+    'We don\u2019t make promises. The proof is clickable.',
+  ],
+} as const;
+
+export function EnterpriseFilm({ locale }: { locale: Locale }) {
+  const isId = locale === 'id';
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [started, setStarted] = useState(false);
+
+  const play = () => {
+    setStarted(true);
+    trackCTAClick('enterprise_film_play', locale);
+    // The click is the user gesture, so playing with sound is allowed.
+    // If the browser still refuses, the native controls are already on.
+    videoRef.current?.play().catch(() => {});
+  };
+
+  return (
+    <section className={styles.section} id="film" aria-labelledby="film-title">
+      <div className={styles.wrap}>
+        <span className="eyebrow">{isId ? 'FILM PERUSAHAAN · 0:42' : 'THE COMPANY FILM · 0:42'}</span>
+        <h2 id="film-title" className={styles.title}>
+          {isId ? 'Semua yang live, dalam 42 detik' : 'What\u2019s live, in 42 seconds'}
+        </h2>
+        <p className={styles.subtitle}>
+          {isId
+            ? 'Empat produk unggulan, cara kami mengoperasikannya, dan jalan dari demo ke production. Detailnya ada tepat di bawah film ini, dan setiap produk bisa dibuka langsung.'
+            : 'The four flagship products, how we operate them, and the path from demo to production. The film is in Indonesian, with English subtitles in the player controls; the detail follows right below it, and every product opens live.'}
+        </p>
+        <div className={styles.filmFrame}>
+          <video
+            ref={videoRef}
+            className={styles.film}
+            poster="/videos/berkahkarya-enterprise-poster.jpg"
+            preload="none"
+            playsInline
+            controls={started}
+            width={1920}
+            height={1080}
+            aria-label={
+              isId
+                ? 'Film perusahaan BerkahKarya, 42 detik, narasi Bahasa Indonesia'
+                : 'BerkahKarya company film, 42 seconds, Indonesian narration with optional English subtitles'
+            }
+          >
+            <source src="/videos/berkahkarya-enterprise.mp4" type="video/mp4" />
+            {/* The reader's language first in the CC menu; neither is
+                default, because the Indonesian captions are burned in. */}
+            {(isId ? (['id', 'en'] as const) : (['en', 'id'] as const)).map((lang) => (
+              <track
+                key={lang}
+                kind="subtitles"
+                src={`/videos/berkahkarya-enterprise.${lang}.vtt`}
+                srcLang={lang}
+                label={lang === 'id' ? 'Bahasa Indonesia' : 'English'}
+              />
+            ))}
+          </video>
+          {!started && (
+            <button
+              type="button"
+              className={styles.filmPlay}
+              onClick={play}
+              aria-label={
+                isId
+                  ? 'Putar film perusahaan BerkahKarya, 42 detik, dengan suara'
+                  : 'Play the BerkahKarya company film, 42 seconds, with sound'
+              }
+            >
+              <span className={styles.filmPlayBar}>
+                <span className={styles.filmPlayIcon} aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="18" height="18" focusable="false">
+                    <path d="M4 2.5v11l9-5.5z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span className={styles.filmPlayLabel}>
+                  {isId ? 'Putar film' : 'Play the film'}
+                  <span className={styles.filmDuration}>0:42</span>
+                </span>
+              </span>
+            </button>
+          )}
+        </div>
+        <p className={styles.filmMeta}>
+          {isId
+            ? 'Narasi Bahasa Indonesia, teks sudah ada di video · subtitel Inggris tersedia di kontrol pemutar (CC)'
+            : 'Indonesian narration with captions burned in · English subtitles in the player controls (CC), off by default so the two don\u2019t stack'}
+        </p>
+        <details className={styles.filmTranscript}>
+          <summary>{isId ? 'Transkrip narasi' : 'Narration transcript'}</summary>
+          <ol>
+            {FILM_TRANSCRIPT[locale].map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+        </details>
+      </div>
+    </section>
+  );
+}
 
 /* ── Flagship ──────────────────────────────────────────────────────────── */
 
