@@ -2,8 +2,10 @@ name: deploy-berkahkarya-site
 
 # NOTE: no push trigger — the GitHub account is currently locked due to a
 # billing issue, so push-triggered runs fail before any job starts. Keep this
-# manual for when Actions is re-enabled; nightly automation lives in the
-# local cron (scripts/nightly-property-refresh.sh) until then.
+# manual for when Actions is re-enabled. Production deploys currently go
+# through Joko from clean origin/main with a scoped Cloudflare token; the
+# nightly cron (scripts/nightly-property-refresh.sh) is data-only since
+# 2026-12-18 and must never deploy.
 on:
   workflow_dispatch:
 

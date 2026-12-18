@@ -14,11 +14,21 @@ interface NavItem {
 
 const navLinks: NavItem[] = [
   { slug: '#produk', id: 'Produk', en: 'Products' },
+  { slug: '#kemampuan', id: 'Kemampuan', en: 'Capabilities' },
+  { slug: '#operasi', id: 'Operasi', en: 'Operations' },
   { slug: '#cerita', id: 'Cerita', en: 'Story' },
-  { slug: '#tentang', id: 'Tentang', en: 'About' },
-  { slug: '#visi', id: 'Visi & Misi', en: 'Vision' },
+  { slug: '/pricing', id: 'Harga', en: 'Pricing' },
 ];
 
+/**
+ * The one header on the marketing site (PR 2). Homepage, contact, team,
+ * pricing and academy all render this; the legacy Header still serves
+ * the older service pages.
+ *
+ * Anchor links are absolute to the locale homepage (/{locale}/#produk),
+ * so the same nav works off-home instead of pointing at anchors that
+ * don't exist on the page you're standing on.
+ */
 export default function MarketingHeader() {
   const router = useRouter();
   const locale = (router.query.locale as string) || 'id';
@@ -36,6 +46,10 @@ export default function MarketingHeader() {
     setMobileOpen(false);
   }, [router.asPath]);
 
+  // "/id/pricing/" -> "/pricing"; "/" on the homepage.
+  const path = router.asPath.split(/[?#]/)[0].replace(/^\/(id|en)/, '').replace(/\/$/, '') || '/';
+  const hrefFor = (slug: string) => (slug.startsWith('#') ? `/${locale}/${slug}` : `/${locale}${slug}`);
+
   const switchLocale = () => {
     const next = locale === 'id' ? 'en' : 'id';
     const rest = router.asPath.replace(/^\/(id|en)/, '') || '/';
@@ -45,7 +59,7 @@ export default function MarketingHeader() {
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <nav className={styles.nav} aria-label="Main">
-        <Link href={`/${locale}`} className={styles.logo} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <Link href={`/${locale}/`} className={styles.logo}>
           Berkah<span>Karya</span>
         </Link>
 
@@ -53,7 +67,9 @@ export default function MarketingHeader() {
           {navLinks.map((link) => (
             <li key={link.slug}>
               <a
-                href={`/${locale}${link.slug}`}
+                href={hrefFor(link.slug)}
+                className={path === link.slug ? styles.linkActive : undefined}
+                aria-current={path === link.slug ? 'page' : undefined}
                 onClick={() => trackCTAClick(`nav_${link.slug.replace('#', '')}`, link.slug)}
               >
                 {locale === 'id' ? link.id : link.en}
@@ -75,7 +91,7 @@ export default function MarketingHeader() {
             className={styles.ctaBtn}
             onClick={() => trackCTAClick('nav_contact', '/contact')}
           >
-            {locale === 'id' ? 'Konsultasi →' : 'Consult →'}
+            {locale === 'id' ? 'Jadwalkan Demo →' : 'Book a Demo →'}
           </a>
           <button
             className={`${styles.menuBtn} ${mobileOpen ? styles.menuOpen : ''}`}
@@ -93,14 +109,18 @@ export default function MarketingHeader() {
         <ul className={styles.mobileLinks}>
           {navLinks.map((link) => (
             <li key={link.slug}>
-              <a href={`/${locale}${link.slug}`}>
+              <a
+                href={hrefFor(link.slug)}
+                className={path === link.slug ? styles.linkActive : undefined}
+                aria-current={path === link.slug ? 'page' : undefined}
+              >
                 {locale === 'id' ? link.id : link.en}
               </a>
             </li>
           ))}
           <li>
             <a href={`/${locale}/contact`} className={styles.mobileCta}>
-              {locale === 'id' ? 'Konsultasi →' : 'Consult →'}
+              {locale === 'id' ? 'Jadwalkan Demo →' : 'Book a Demo →'}
             </a>
           </li>
         </ul>

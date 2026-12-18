@@ -1,144 +1,71 @@
 'use client';
 
 import { useState } from 'react';
-import type { Course } from './types';
-import { cardStyle, tagStyle, btnPrimary } from './styles';
+import type { Course, Locale } from './types';
 import { WA_PHONE } from './data';
 import CheckoutDialog from '../academy-lp/CheckoutDialog';
+import page from '@/styles/marketing-page.module.css';
+import styles from './academy.module.css';
 
 export function CourseCard({
   course,
+  index,
+  locale,
   onDetail,
 }: {
   course: Course;
+  index: number;
+  locale: Locale;
   onDetail: () => void;
 }) {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const isId = locale === 'id';
 
   return (
-    <div style={cardStyle}>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.75rem',
-          marginBottom: '0.25rem',
-        }}
-      >
-        <span
-          style={{
-            fontSize: '2rem',
-            width: '3.25rem',
-            height: '3.25rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'rgba(99,102,241,0.1)',
-            borderRadius: '0.75rem',
-          }}
-        >
-          {course.emoji}
-        </span>
-        <div>
-          <h3 style={{ margin: 0, color: '#fff', fontSize: '1.05rem', fontWeight: 700 }}>
-            {course.title}
-          </h3>
-          <p style={{ margin: '0.15rem 0 0', color: 'rgba(255,255,255,0.5)', fontSize: '0.8rem' }}>
-            {course.tagline}
-          </p>
-        </div>
-      </div>
+    <article className={page.card}>
+      <span className={page.numeral} aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <h3 className={page.cardTitle}>{course.title}</h3>
+      <p className={styles.tagline}>{course.tagline}</p>
+      <p className={page.cardDesc}>{course.description}</p>
 
-      <p
-        style={{
-          margin: 0,
-          color: 'rgba(255,255,255,0.6)',
-          fontSize: '0.85rem',
-          lineHeight: 1.6,
-          flex: 1,
-        }}
-      >
-        {course.description.slice(0, 160)}...
-      </p>
-
-      <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
-        {course.audience.slice(0, 3).map((a) => (
-          <span key={a} style={tagStyle}>
-            {a}
-          </span>
+      <div className={styles.tagRow}>
+        {course.audience.map((a) => (
+          <span key={a} className={styles.tag}>{a}</span>
         ))}
-        {course.audience.length > 3 && (
-          <span
-            style={{
-              ...tagStyle,
-              background: 'rgba(255,255,255,0.06)',
-              color: 'rgba(255,255,255,0.4)',
-            }}
-          >
-            +{course.audience.length - 3}
-          </span>
-        )}
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '1rem',
-          paddingTop: '0.75rem',
-          borderTop: '1px solid rgba(255,255,255,0.06)',
-        }}
-      >
-        <span style={{ color: '#fff', fontWeight: 700, fontSize: '1.1rem' }}>
-          {course.price}
-        </span>
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <button
-            onClick={onDetail}
-            style={{
-              padding: '0.5rem 1rem',
-              borderRadius: '999px',
-              border: '1px solid rgba(255,255,255,0.15)',
-              background: 'transparent',
-              color: 'rgba(255,255,255,0.8)',
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              cursor: 'pointer',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            Lihat Detail Materi
-          </button>
-          <button
-            type="button"
-            onClick={() => setCheckoutOpen(true)}
-            style={{ ...btnPrimary, padding: '0.5rem 1rem', fontSize: '0.75rem', cursor: 'pointer' }}
-          >
-            Daftar Sekarang
-          </button>
-          <a
-            href={`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(course.waText)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              ...btnPrimary,
-              padding: '0.5rem 1rem',
-              fontSize: '0.75rem',
-            }}
-          >
-            💬 Daftar
-          </a>
+      <div className={styles.courseFoot}>
+        <div className={styles.priceRow}>
+          <span className={styles.price}>{course.price}</span>
+          <span className={styles.perClass}>{isId ? 'per kelas' : 'per class'}</span>
         </div>
+        <div className={styles.cardActions}>
+          <button type="button" className={page.btnPrimary} onClick={() => setCheckoutOpen(true)}>
+            {isId ? 'Daftar sekarang' : 'Enrol now'}
+          </button>
+          <button type="button" className={page.btnSecondary} onClick={onDetail}>
+            {isId ? 'Lihat materi' : 'See the syllabus'}
+          </button>
+        </div>
+        <a
+          className={page.link}
+          href={`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(course.waText)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {isId ? 'Tanya dulu lewat WhatsApp →' : 'Ask first on WhatsApp →'}
+        </a>
       </div>
+
       {checkoutOpen && (
         <CheckoutDialog
           courseId={course.id}
           courseTitle={course.title}
           priceLabel={course.price}
+          locale={locale}
           onClose={() => setCheckoutOpen(false)}
         />
       )}
-    </div>
+    </article>
   );
 }

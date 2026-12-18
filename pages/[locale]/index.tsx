@@ -4,23 +4,22 @@ import Layout from '@/components/Layout';
 import MarketingHero, { Persona } from '@/components/MarketingHero';
 import StorySection from '@/components/StorySection';
 import EcosystemShowcase from '@/components/EcosystemShowcase';
-import AboutSection from '@/components/AboutSection';
-import VisionMission from '@/components/VisionMission';
 import MarketingCTA from '@/components/MarketingCTA';
 import { ecosystemSaasData } from '@/data/ecosystem-saas';
 import MarketingHeader from '@/components/MarketingHeader';
-import ServicesGrid from '@/components/ServicesGrid';
-import AcademySection from '@/components/AcademySection';
+import { FlagshipProducts, Operations, Capabilities, AcademyCompact } from '@/components/EnterpriseSections';
 
 type Locale = 'id' | 'en';
 
 const PERSONA_KEY = 'bk-persona';
 
 function usePersona() {
-  const [persona, setPersona] = useState<Persona>('pemula');
+  const [persona, setPersona] = useState<Persona>('perusahaan');
   useEffect(() => {
     const stored = localStorage.getItem(PERSONA_KEY) as Persona | null;
-    if (stored === 'pemula' || stored === 'investor') setPersona(stored);
+    // 'pemula' was the old default persona; map it to the company view.
+    if (stored === 'investor') setPersona('investor');
+    else if (stored) setPersona('perusahaan');
   }, []);
   const update = (p: Persona) => {
     setPersona(p);
@@ -72,65 +71,99 @@ export default function HomePage({ locale }: { locale: Locale }) {
   const d = ecosystemSaasData[locale];
   const href = (h: string) => (h.startsWith('/') ? `/${locale}${h}` : h);
   const [persona, setPersona] = usePersona();
-
-  // Initialize scroll-triggered animations
   useScrollAnimations();
+
+  // Counts come from the data array, never from hand-written copy.
+  const items = [...d.products.items];
+  const live = items.filter((i) => i.status === 'live');
+  const starting = items.filter((i) => i.status !== 'live');
+  const fill = (s: string) =>
+    s.replaceAll('{live}', String(live.length)).replaceAll('{total}', String(items.length));
+  const isId = locale === 'id';
+
+  // Proposed flagship set (enterprise relevance) — Paijo to confirm.
+  const flagshipNames = ['1AI Marketplace', '1ai-payment', 'AdForge', '1AI Social'];
+  const flagship = flagshipNames
+    .map((name) => live.find((i) => i.name === name))
+    .filter((i): i is (typeof live)[number] => Boolean(i));
+  // Academy gets its own compact section, so it isn't repeated here.
+  const rest = live.filter((i) => !flagshipNames.includes(i.name) && i.name !== 'AI Academy');
+
+  const companyStats = [
+    { value: String(live.length), label: isId ? 'Produk live' : 'Products live' },
+    { value: '24/7', label: isId ? 'Sistem berjalan' : 'Systems running' },
+    { value: '10+', label: isId ? 'Tahun pengalaman founder' : 'Years of founder experience' },
+    { value: '13', label: isId ? 'Gateway pembayaran terhubung' : 'Payment gateways connected' },
+  ];
+  const investorStats = [
+    { value: String(live.length), label: isId ? `Produk live dari ${items.length}` : `Products live of ${items.length}` },
+    { value: '0', label: isId ? 'Dana VC' : 'VC funding' },
+    { value: '1', label: 'Founder' },
+    { value: '24/7', label: isId ? 'Sistem berjalan' : 'Systems running' },
+  ];
+  const personaCopy = {
+    perusahaan: {
+      ...d.hero.persona.perusahaan,
+      description: fill(d.hero.persona.perusahaan.description),
+      ctaPrimary: { ...d.hero.persona.perusahaan.ctaPrimary, href: href(d.hero.persona.perusahaan.ctaPrimary.href) },
+      ctaSecondary: { ...d.hero.persona.perusahaan.ctaSecondary, href: href(d.hero.persona.perusahaan.ctaSecondary.href) },
+      stats: companyStats,
+    },
+    investor: {
+      ...d.hero.persona.investor,
+      description: fill(d.hero.persona.investor.description),
+      ctaPrimary: { ...d.hero.persona.investor.ctaPrimary, href: href(d.hero.persona.investor.ctaPrimary.href) },
+      ctaSecondary: { ...d.hero.persona.investor.ctaSecondary, href: href(d.hero.persona.investor.ctaSecondary.href) },
+      stats: investorStats,
+    },
+  };
 
   return (
     <Layout title={d.meta.title} description={d.meta.description} hideHeader>
       <MarketingHeader />
       <MarketingHero
         locale={locale}
-        eyebrow={d.hero.eyebrow}
+        eyebrow={fill(d.hero.eyebrow)}
         title={d.hero.title}
-        description={d.hero.description}
-        ctaPrimary={d.hero.ctaPrimary}
-        ctaSecondary={{ ...d.hero.ctaSecondary, href: href(d.hero.ctaSecondary.href) }}
+        description={fill(d.hero.description)}
+        ctaPrimary={personaCopy.perusahaan.ctaPrimary}
+        ctaSecondary={personaCopy.perusahaan.ctaSecondary}
         liveIndicator={d.hero.liveIndicator}
-        stats={[...d.hero.metrics.map((m) => ({ value: m.value, label: m.label }))]}
+        stats={companyStats}
         persona={persona}
-        personaCopy={d.hero.persona}
+        personaCopy={personaCopy}
         onPersonaChange={setPersona}
+        screenshot={{
+          src: '/ecosystem/marketplace.webp',
+          alt: '1AI Marketplace dashboard',
+          caption: isId
+            ? '1AI Marketplace — dashboard live di ai.berkahkarya.org'
+            : '1AI Marketplace — live dashboard at ai.berkahkarya.org',
+        }}
       />
-      <AcademySection locale={locale} />
 
-      {/* Story — cerita */}
+      <FlagshipProducts locale={locale} items={flagship} />
+      <Operations locale={locale} />
+      <Capabilities locale={locale} />
+
       <StorySection
         eyebrow={d.story.eyebrow}
         title={d.story.title}
-        paragraphs={[...d.story.paragraphs]}
+        paragraphs={[...d.story.paragraphs].map(fill)}
         quote={d.story.quote}
         principles={[...d.story.principles]}
       />
 
-      {/* Ecosystem — products (bento grid) */}
       <EcosystemShowcase
+        locale={locale}
         title={d.products.title}
         subtitle={d.products.subtitle}
-        items={[...d.products.items]}
+        items={rest}
+        startingItems={starting}
       />
 
-      {/* Services — all LP landing pages */}
-      <ServicesGrid locale={locale} />
+      <AcademyCompact locale={locale} />
 
-      {/* Who we are */}
-      <AboutSection
-        eyebrow={d.about.eyebrow}
-        title={d.about.title}
-        description={d.about.description}
-        values={[...d.about.values]}
-        stats={[...d.about.stats]}
-      />
-
-      {/* Vision & Mission */}
-      <VisionMission
-        eyebrow={d.visionMission.eyebrow}
-        title={d.visionMission.title}
-        vision={d.visionMission.vision}
-        mission={d.visionMission.mission}
-      />
-
-      {/* Final CTA */}
       <MarketingCTA
         title={d.cta.title}
         description={d.cta.description}

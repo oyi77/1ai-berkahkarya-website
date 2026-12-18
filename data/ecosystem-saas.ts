@@ -21,18 +21,18 @@ export interface SaasProduct {
 export const ecosystemSaasData = {
   id: {
     meta: {
-      title: 'BerkahKarya — 10 SaaS AI Live, Satu Ekosistem',
+      title: 'BerkahKarya — Produk AI untuk Perusahaan, Live di Production',
       description:
-        'Produk SaaS AI 1ai-ecosystem yang live dan bisa dicoba langsung: AdForge, AI Content, Trip Planner, NEXUS, AI Social, 1AI Marketplace, 1ai-payment, 1proxy, Vilona Trade FX, dan lainnya.',
+        'BerkahKarya membangun dan mengoperasikan produk AI yang live di production — API model AI, infrastruktur pembayaran, manajemen iklan, dan otomasi media sosial dengan approval manusia.',
     },
     hero: {
-      eyebrow: '12 PRODUK AI · 1 EKOSISTEM · LIVE',
-      title: 'Perusahaan AI dengan *bukti live*.<br/>Bukan pitch deck.',
+      eyebrow: '{live} PRODUK AI LIVE · SATU INFRASTRUKTUR',
+      title: 'Produk AI yang sudah *jalan di production*.',
       description:
-        '12 produk SaaS AI berjalan di production — dari Meta Ads manager sampai LLM marketplace. Satu orang, satu infrastruktur, semua bisa dicoba langsung.',
+        '{live} produk AI live dalam satu infrastruktur — dari API model AI dan pembayaran sampai manajemen iklan. Setiap produk bisa Anda buka dan uji langsung, bukan mockup.',
       ctaPrimary: { text: 'Jelajahi Produk →', href: '#produk' },
       ctaSecondary: { text: 'Hubungi Kami', href: '/contact' },
-      liveIndicator: '● Semua produk dicek live',
+      liveIndicator: '● Status produk dicatat apa adanya, termasuk yang belum live',
       metricHighlight: { value: '10', label: 'produk live' },
       metrics: [
         { label: 'Total produk', value: '12', highlight: false },
@@ -41,17 +41,19 @@ export const ecosystemSaasData = {
         { label: 'Founder', value: '1', highlight: false },
       ],
       persona: {
-        pemula: {
-          title: 'Perusahaan AI dengan *10 Produk Live*',
-          description: 'Belajar AI, pakai tools AI, atau otomatis bisnis — semua ada di sini',
-          ctaPrimary: { text: 'Jelajahi Produk →', href: '#produk' },
-          ctaSecondary: { text: 'Belajar AI Gratis', href: '/academy' },
+        perusahaan: {
+          title: 'Produk AI yang sudah *jalan di production*.',
+          description:
+            '{live} produk AI live dalam satu infrastruktur: API model AI, pembayaran, manajemen iklan, dan otomasi media sosial dengan approval manusia. Buka demonya, lalu bicara dengan kami soal kebutuhan perusahaan Anda.',
+          ctaPrimary: { text: 'Jadwalkan Demo →', href: '/contact' },
+          ctaSecondary: { text: 'Lihat Produk', href: '#produk' },
         },
         investor: {
-          title: '10 SaaS AI *Live & Bootstrapped*',
-          description: 'Bootstrapped, 0 VC, 10 produk live bisa diklik. 1 founder + AI agents.',
-          ctaPrimary: { text: 'Lihat Metrics →', href: '/investor' },
-          ctaSecondary: { text: 'Pitch Deck', href: '/pitch-deck' },
+          title: 'Ekosistem SaaS AI, *bootstrapped dan live*.',
+          description:
+            '{live} dari {total} produk berjalan di production tanpa dana VC — satu founder, sistem AI yang mengoperasikan eksekusi, dan infrastruktur bersama yang membuat produk berikutnya jauh lebih murah dibangun.',
+          ctaPrimary: { text: 'Halaman Investor →', href: '/investor' },
+          ctaSecondary: { text: 'Transparansi', href: '/transparency' },
         },
       },
     },
@@ -74,15 +76,15 @@ export const ecosystemSaasData = {
       ],
     },
     products: {
-      title: 'Produk Live',
-      subtitle: 'Produk SaaS yang berjalan di ekosistem. Klik untuk membuka demo langsung.',
+      title: 'Ekosistem yang sama, produk lainnya',
+      subtitle: 'Produk live lain yang berbagi infrastruktur, model, dan otomasi yang sama. Klik untuk membuka demo langsung.',
       items: [
         {
           emoji: '🎓',
           name: 'AI Academy',
-          tagline: 'Belajar AI Praktek',
+          tagline: 'Belajar AI dengan Praktik',
           description:
-            'Kursus AI langsung praktek: AI Agent untuk UMKM, konten, guru, dan pelajar — dengan mentor 10+ tahun pengalaman produksi.',
+            'Kursus AI langsung praktik: AI Agent untuk UMKM, konten, guru, dan pelajar — dengan mentor 10+ tahun pengalaman produksi.',
           url: 'https://berkahkarya.org/id/academy',
           category: 'Education',
           highlight: '39+ kursus · 4 track',
@@ -97,7 +99,7 @@ export const ecosystemSaasData = {
             'AI ads manager untuk Meta Ads — monitoring kampanye otonom, approval guard, scoring WhatsApp, dan insight dayparting.',
           url: 'https://adforge.aitradepulse.com',
           category: 'Ads & Marketing',
-          highlight: 'Auto campaign monitoring',
+          highlight: 'Monitoring kampanye otomatis',
           status: 'live',
           shot: '/ecosystem/adforge.webp',
         },
@@ -109,7 +111,7 @@ export const ecosystemSaasData = {
             'Content factory: buku KDP multi-bahasa, bookshelf, media API, dan admin UI — semua dari satu pipeline AI.',
           url: 'https://content.aitradepulse.com',
           category: 'Content Platform',
-          highlight: 'Multi-language publishing',
+          highlight: 'Penerbitan multi-bahasa',
           status: 'live',
           shot: '/ecosystem/content.webp',
         },
@@ -133,7 +135,7 @@ export const ecosystemSaasData = {
             'Terminal intelijen pasar: data IDX, crypto, forex, ringkasan AI, dan orderbook realtime dalam satu dashboard.',
           url: 'https://tracker.aitradepulse.com',
           category: 'Market Intelligence',
-          highlight: 'Realtime orderbook',
+          highlight: 'Orderbook real-time',
           status: 'live',
           shot: '/ecosystem/tracker.webp',
         },
@@ -142,10 +144,10 @@ export const ecosystemSaasData = {
           name: '1AI Social',
           tagline: 'Social Media Automation',
           description:
-            'Automasi sosial media multi-platform — scheduling, publishing, pipeline outreach, dengan gate approval manusia.',
+            'Otomasi media sosial multi-platform — penjadwalan, publikasi, dan pipeline outreach, dengan approval manusia sebelum tayang.',
           url: 'https://social.aitradepulse.com',
           category: 'Social Automation',
-          highlight: 'Human approval gate',
+          highlight: 'Approval manusia sebelum tayang',
           status: 'live',
           shot: '/ecosystem/social.webp',
         },
@@ -157,7 +159,7 @@ export const ecosystemSaasData = {
             'Satu API untuk semua model AI. Provider bersaing harga secara real-time — pembeli selalu dapat harga terbaik, penjual monetisasi kapasitas idle.',
           url: 'https://ai.berkahkarya.org',
           category: 'AI Marketplace',
-          highlight: 'Best price, every model',
+          highlight: 'Harga terbaik per model',
           status: 'live',
           shot: '/ecosystem/marketplace.webp',
         },
@@ -190,7 +192,7 @@ export const ecosystemSaasData = {
           name: 'Career',
           tagline: 'Proxy Aggregation API',
           description:
-            'career.berkahkarya.org live — API agregasi proxy (1proxy v2.0) dengan health check, OAuth, dan endpoint ekspor.',
+            'API agregasi proxy (1proxy v2.0) dengan health check, OAuth, dan endpoint ekspor untuk integrasi.',
           url: 'https://career.berkahkarya.org',
           category: 'Network',
           highlight: 'API v2 live',
@@ -257,28 +259,28 @@ export const ecosystemSaasData = {
       ],
     },
     cta: {
-      title: 'Mau produk SaaS seperti ini untuk bisnismu?',
+      title: 'Bahas kebutuhan perusahaan Anda.',
       description:
-        'BerkahKarya membangun produk SaaS AI end-to-end — dari ide sampai live demo. Konsultasi gratis.',
-      button: { text: 'Konsultasi Gratis →', href: '/contact' },
+        'Mulai dari demo produk yang sudah live, lalu pilot terbatas sebelum production. Hubungi kami lewat WhatsApp atau email hello@berkahkarya.org — jam kerja Senin–Jumat 09:00–18:00 WIB.',
+      button: { text: 'Jadwalkan Demo →', href: '/contact' },
     },
     story: {
       eyebrow: 'CERITA KAMI',
-      title: 'Satu manusia. 12 produk live. 0 dana VC.',
+      title: 'Dioperasikan AI, diawasi manusia.',
       paragraphs: [
-        'BerkahKarya bukan startup AI dengan pitch deck manis. Ini eksperimen nyata: bisa satu orang menjalankan perusahaan AI yang menghasilkan nilai, berjalan 24/7, tanpa tim besar?',
-        'Jawabannya sekarang live. Setiap produk di halaman ini di-deploy dari repo yang sama, melayani request sungguhan, dan bisa Anda coba langsung — bukan screenshot.',
+        'BerkahKarya didirikan Fikri Izzuddin, software engineer dengan 10+ tahun pengalaman production dan kontributor aktif Next.js, Vue.js, Prisma, dan trpc. Model operasinya sengaja ramping: sistem AI menjalankan eksekusi repetitif 24/7, manusia memegang arah, etika, dan keputusan yang tidak boleh salah.',
+        'Hasilnya bisa Anda periksa sendiri. {live} produk di halaman ini live dan melayani request sungguhan; yang belum live kami tandai belum live. Tanpa dana VC, setiap produk harus menghasilkan nilai nyata atau berhenti — disiplin yang sama kami bawa ke pekerjaan klien.',
       ],
       quote: 'Kami tidak menjanjikan. Kami membuktikan — dan buktinya bisa diklik.',
       principles: [
         {
           emoji: '📐',
           title: 'Angka Nyata, Bukan Pitch Deck',
-          desc: 'Setiap fitur dibangun karena ada permintaan pasar, bukan untuk demo fundraising. Revenue dan uptime terbuka.',
+          desc: 'Setiap fitur dibangun karena ada permintaan pasar, bukan untuk demo fundraising. Status produk kami catat apa adanya di halaman ini.',
         },
         {
           emoji: '🤖',
-          title: 'Autonomy sebagai Prinsip Desain',
+          title: 'Otonomi sebagai Prinsip Desain',
           desc: 'Manusia pegang arah (visi, etika, keputusan besar), AI pegang eksekusi repetitif. Bukan menggantikan — mendelegasikan.',
         },
         {
@@ -322,18 +324,18 @@ export const ecosystemSaasData = {
   },
   en: {
     meta: {
-      title: 'BerkahKarya — 10 Live AI SaaS, One Ecosystem',
+      title: 'BerkahKarya — AI Products for Business, Live in Production',
       description:
-        'Live AI SaaS products in the 1ai-ecosystem you can try now: AdForge, AI Content, Trip Planner, NEXUS, AI Social, 1AI Marketplace, 1ai-payment, 1proxy, Vilona Trade FX, and more.',
+        'BerkahKarya builds and operates AI products that are live in production — AI model APIs, payment infrastructure, ads management, and social automation with human approval.',
     },
     hero: {
-      eyebrow: '12 AI PRODUCTS · 1 ECOSYSTEM · LIVE NOW',
+      eyebrow: '{live} AI PRODUCTS LIVE · ONE INFRASTRUCTURE',
       title: 'An AI company with *live proof*.<br/>Not a pitch deck.',
       description:
-        '12 AI SaaS products running in production — from Meta Ads manager to LLM marketplace. One person, one infrastructure, all tryable live.',
+        '{live} AI products live on one infrastructure — from AI model APIs and payments to ads management. Open and test each one yourself; none of them is a mockup.',
       ctaPrimary: { text: 'Explore Products →', href: '#produk' },
       ctaSecondary: { text: 'Contact Us', href: '/contact' },
-      liveIndicator: '● Every product checked live',
+      liveIndicator: '● Product status recorded as it is, including what is not live yet',
       metricHighlight: { value: '10', label: 'live products' },
       metrics: [
         { label: 'Total products', value: '12', highlight: false },
@@ -342,17 +344,19 @@ export const ecosystemSaasData = {
         { label: 'Founder', value: '1', highlight: false },
       ],
       persona: {
-        pemula: {
-          title: 'AI company with *10 Live Products*',
-          description: 'Learn AI, use AI tools, or automate business — all in one place',
-          ctaPrimary: { text: 'Explore Products →', href: '#produk' },
-          ctaSecondary: { text: 'Learn AI Free', href: '/academy' },
+        perusahaan: {
+          title: 'AI products already *running in production*.',
+          description:
+            '{live} AI products live on one infrastructure: AI model APIs, payments, ads management, and social automation with human approval. Open the demos, then talk to us about what your company needs.',
+          ctaPrimary: { text: 'Book a Demo →', href: '/contact' },
+          ctaSecondary: { text: 'See the Products', href: '#produk' },
         },
         investor: {
-          title: '10 AI SaaS *Live & Bootstrapped*',
-          description: 'Bootstrapped, 0 VC, 10 live products you can click. 1 founder + AI agents.',
-          ctaPrimary: { text: 'View Metrics →', href: '/investor' },
-          ctaSecondary: { text: 'Pitch Deck', href: '/pitch-deck' },
+          title: 'An AI SaaS ecosystem, *bootstrapped and live*.',
+          description:
+            '{live} of {total} products run in production with no VC funding — one founder, AI systems handling execution, and shared infrastructure that makes each next product far cheaper to build.',
+          ctaPrimary: { text: 'Investor Page →', href: '/investor' },
+          ctaSecondary: { text: 'Transparency', href: '/transparency' },
         },
       },
     },
@@ -375,8 +379,8 @@ export const ecosystemSaasData = {
       ],
     },
     products: {
-      title: 'Live Products',
-      subtitle: 'SaaS products running in the ecosystem. Click to open the live demo.',
+      title: 'The rest of the ecosystem',
+      subtitle: 'Other live products sharing the same infrastructure, models, and automation. Click to open the live demo.',
       items: [
         {
           emoji: '🎓',
@@ -398,7 +402,7 @@ export const ecosystemSaasData = {
             'AI ads manager for Meta Ads — autonomous campaign monitoring, approval guard, WhatsApp scoring, and dayparting insights.',
           url: 'https://adforge.aitradepulse.com',
           category: 'Ads & Marketing',
-          highlight: 'Auto campaign monitoring',
+          highlight: 'Automated campaign monitoring',
           status: 'live',
           shot: '/ecosystem/adforge.webp',
         },
@@ -434,7 +438,7 @@ export const ecosystemSaasData = {
             'Market intelligence terminal: IDX, crypto, forex data, AI summaries, and realtime orderbook in one dashboard.',
           url: 'https://tracker.aitradepulse.com',
           category: 'Market Intelligence',
-          highlight: 'Realtime orderbook',
+          highlight: 'Orderbook real-time',
           status: 'live',
           shot: '/ecosystem/tracker.webp',
         },
@@ -446,7 +450,7 @@ export const ecosystemSaasData = {
             'Multi-platform social automation — scheduling, publishing, outreach pipeline, with a human approval gate.',
           url: 'https://social.aitradepulse.com',
           category: 'Social Automation',
-          highlight: 'Human approval gate',
+          highlight: 'Human approval before publishing',
           status: 'live',
           shot: '/ecosystem/social.webp',
         },
@@ -458,7 +462,7 @@ export const ecosystemSaasData = {
             'One API for every AI model. Providers compete on price in real-time — buyers always get the best price, sellers monetize idle capacity.',
           url: 'https://ai.berkahkarya.org',
           category: 'AI Marketplace',
-          highlight: 'Best price, every model',
+          highlight: 'Best price per model',
           status: 'live',
           shot: '/ecosystem/marketplace.webp',
         },
@@ -558,24 +562,24 @@ export const ecosystemSaasData = {
       ],
     },
     cta: {
-      title: 'Want a SaaS product like these for your business?',
+      title: 'Talk through what your company needs.',
       description:
-        'BerkahKarya builds end-to-end AI SaaS products — from idea to live demo. Free consultation.',
-      button: { text: 'Free Consultation →', href: '/contact' },
+        'Start with a demo of products that are already live, then a limited pilot before production. Reach us on WhatsApp or at hello@berkahkarya.org — Monday to Friday, 09:00–18:00 WIB (GMT+7).',
+      button: { text: 'Book a Demo →', href: '/contact' },
     },
     story: {
       eyebrow: 'OUR STORY',
-      title: 'One human. 12 live products. Zero VC.',
+      title: 'Operated by AI, supervised by humans.',
       paragraphs: [
-        'BerkahKarya is not an AI startup with a sweet pitch deck. This is a real experiment: can one person run an AI company that creates value, runs 24/7, without a big team?',
-        'The answer is live right now. Every product on this page is deployed from the same repo, serving real requests, and can be tried directly — not screenshots.',
+        'BerkahKarya was founded by Fikri Izzuddin, a software engineer with 10+ years in production and an active contributor to Next.js, Vue.js, Prisma, and trpc. The operating model is deliberately lean: AI systems run repetitive execution 24/7, while humans hold direction, ethics, and the decisions that must not go wrong.',
+        'You can check the result yourself. {live} products on this page are live and serving real requests; what is not live, we label as not live. With no VC funding, every product has to create real value or stop — the same discipline we bring to client work.',
       ],
       quote: 'We don\'t promise. We prove — and the proof is clickable.',
       principles: [
         {
           emoji: '📐',
           title: 'Real Numbers, Not Pitch Decks',
-          desc: 'Every feature is built because the market asked for it, not for fundraising demos. Revenue and uptime are open.',
+          desc: 'Every feature is built because the market asked for it, not for fundraising demos. Product status on this page is recorded as it is.',
         },
         {
           emoji: '🤖',

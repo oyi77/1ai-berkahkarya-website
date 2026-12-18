@@ -8,24 +8,28 @@ interface Props {
   title: string;
   subtitle: string;
   items: SaasProduct[];
+  startingItems?: SaasProduct[];
+  locale?: 'id' | 'en';
+  eyebrow?: string;
 }
 
-export default function EcosystemShowcase({ title, subtitle, items }: Props) {
+export default function EcosystemShowcase({ title, subtitle, items, startingItems = [], locale = 'id', eyebrow }: Props) {
+  const isId = locale === 'id';
   return (
-    <section className={styles.section} id="produk" aria-labelledby="ecosystem-title">
+    <section className={styles.section} id="ekosistem" aria-labelledby="ecosystem-title">
       <div className={styles.wrap}>
         <div className={`animate-on-scroll ${styles.heading}`} data-animate="fade-up">
-          <span className={styles.eyebrow}>LIVE PRODUCTS</span>
+          <span className="eyebrow">{eyebrow || (isId ? 'EKOSISTEM' : 'ECOSYSTEM')}</span>
           <h2 id="ecosystem-title" className={styles.title}>{title}</h2>
           <p className={styles.subtitle}>{subtitle}</p>
         </div>
 
         <div className={styles.bento}>
           {items.map((item, idx) => {
-            // Bento sizing: first item is large, 3rd and 5th are medium
-            let sizeClass = styles.card;
-            if (idx === 0) sizeClass = `${styles.card} ${styles.cardLarge}`;
-            else if (idx === 2 || idx === 4) sizeClass = `${styles.card} ${styles.cardMedium}`;
+            // Equal cards. The bento spans left 1AI Content half empty
+            // and Career worse, and the size differences didn't mean
+            // anything — they were index arithmetic, not importance.
+            const sizeClass = styles.card;
 
             return (
               <a
@@ -48,35 +52,43 @@ export default function EcosystemShowcase({ title, subtitle, items }: Props) {
                       src={item.shot}
                       alt={`${item.name} dashboard`}
                       className={styles.screenshot}
+                      width={1440}
+                      height={900}
                       loading="lazy"
                     />
-                    <div className={styles.screenshotOverlay}>
-                      <span className={styles.screenshotUrl}>{item.url}</span>
-                      <span className={styles.screenshotBadge}>LIVE</span>
-                    </div>
                   </div>
                 ) : (
                   <span
                     className={`${styles.iconTile} ${item.status === 'starting' ? styles.iconTileStarting : ''}`}
                     aria-hidden="true"
                   >
-                    {item.emoji}
-                    <span className={styles.iconDot} />
+                    {/* No screenshot yet for this product, so it gets
+                        its initials rather than an emoji in a box. */}
+                    {item.name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}
                   </span>
                 )}
-                <span className={styles.category}>{item.category}</span>
+                <span className={styles.category}>
+                  {item.status === 'live' && <span className={styles.liveDot} aria-hidden="true" />}
+                  {item.category}{item.status === 'live' ? ' · LIVE' : ''}
+                </span>
                 <h3 className={styles.name}>{item.name}</h3>
                 <span className={styles.tagline}>{item.tagline}</span>
                 <p className={styles.desc}>{item.description}</p>
                 <span className={styles.highlight}>{item.highlight}</span>
                 <span className={styles.link}>
-                  <span className={styles.linkText}>Open Live Demo</span>
+                  <span className={styles.linkText}>{item.status === 'live' ? (isId ? 'Buka demo live' : 'Open live demo') : (isId ? 'Belum dibuka untuk demo' : 'Not open for demo yet')}</span>
                   <span className={styles.linkArrow} aria-hidden="true">→</span>
                 </span>
               </a>
             );
           })}
         </div>
+        {startingItems.length > 0 && (
+          <p className={styles.subtitle} style={{ marginTop: '2rem' }}>
+            {isId ? 'Sedang disiapkan kembali, belum dibuka untuk demo: ' : 'Being brought back online, not open for demo yet: '}
+            {startingItems.map((i) => i.name).join(' · ')}
+          </p>
+        )}
       </div>
     </section>
   );

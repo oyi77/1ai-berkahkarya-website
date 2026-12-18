@@ -19,32 +19,22 @@
 /* ─── Heading ─── */
 
 .heading {
-  margin-bottom: var(--space-10);
+  margin-bottom: var(--space-8);
 }
 
-.eyebrow {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--margin-red);
-  border: 1px solid rgba(241, 241, 239, 0.2);
-  background: rgba(241, 241, 239, 0.06);
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  margin-bottom: var(--space-3);
-}
+/* Eyebrow: global .eyebrow. */
 
 .title {
   font-family: var(--font-heading);
-  font-size: var(--text-5xl);
-  font-weight: 700;
+  /* Was --text-5xl (4.5rem): the largest type on the page, for the
+     least important section. */
+  font-size: var(--title-section);
+  font-weight: 600;
   color: var(--ink);
   margin: 0 0 var(--space-3);
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  max-width: 26ch;
 }
 
 .subtitle {
@@ -60,9 +50,8 @@
 
 .bento {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: minmax(280px, auto);
-  gap: var(--space-6);
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
 }
 
 /* ─── Card (Glassmorphism) ─── */
@@ -74,9 +63,9 @@
   gap: var(--space-2);
   text-decoration: none;
   color: inherit;
-  background: var(--glass-bg);
+  background: var(--bg-elevated);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   padding: var(--space-6);
   transition: border-color 0.25s ease, background 0.25s ease;
   overflow: hidden;
@@ -105,7 +94,7 @@
 }
 
 .card:hover {
-  border-color: var(--rule-strong);
+  border-color: var(--accent);
 }
 
 .cardStarting {
@@ -145,9 +134,8 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-subtle);
   background: rgba(214, 211, 205, 0.06);
@@ -172,9 +160,13 @@
   justify-content: center;
   width: 56px;
   height: 56px;
-  font-size: 1.5rem;
-  background: var(--glass-bg-hover);
-  border: 1px solid var(--rule-light);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-subtle);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-lg);
   margin-bottom: var(--space-2);
   position: relative;
@@ -264,12 +256,15 @@
 
 .category {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--margin-red);
+  color: var(--text-subtle);
   margin-top: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
 }
 
 /* ─── Name ─── */
@@ -313,9 +308,9 @@
   font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 600;
-  color: var(--verification);
-  background: rgba(45, 106, 45, 0.08);
-  border: 1px solid rgba(45, 106, 45, 0.15);
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--rule);
   padding: 4px 10px;
   border-radius: var(--radius-full);
   align-self: flex-start;
@@ -330,9 +325,10 @@
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--margin-red);
+  color: var(--accent);
   margin-top: auto;
   padding-top: var(--space-2);
+  min-height: 44px;
 }
 
 .linkText {
@@ -408,3 +404,7 @@
     aspect-ratio: 16 / 9;
   }
 }
+
+.liveDot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent); }
+@media (max-width: 900px) { .bento { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .bento { grid-template-columns: 1fr; } }

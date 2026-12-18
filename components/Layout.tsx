@@ -13,6 +13,8 @@ interface LayoutProps {
   jsonLd?: object;
   hideHeader?: boolean;
   hideFooter?: boolean;
+  /** Contact already puts WhatsApp above the fold; a floating copy just covers the form. */
+  hideWhatsAppBubble?: boolean;
 }
 
 const SITE_URL = 'https://berkahkarya.org';
@@ -27,7 +29,8 @@ export default function Layout({
   noindex,
   jsonLd,
   hideHeader,
-  hideFooter
+  hideFooter,
+  hideWhatsAppBubble
 }: LayoutProps) {
   const { asPath, pathname } = useRouter();
   // Derive locale from path since Next.js i18n may not be configured
@@ -261,7 +264,7 @@ export default function Layout({
         </main>
       )}
       {!shouldHideFooter && <Footer />}
-      {!isLPPage && (
+      {!isLPPage && !hideWhatsAppBubble && (
         <a
           href="https://wa.me/6285732740006?text=Halo%20BerkahKarya%2C%20saya%20ingin%20konsultasi"
           target="_blank"
@@ -269,10 +272,10 @@ export default function Layout({
           aria-label="Chat WhatsApp"
           style={{
             position: 'fixed',
-            bottom: '2rem',
-            left: '2rem',
-            width: '52px',
-            height: '52px',
+            bottom: '1.25rem',
+            left: '1.25rem',
+            width: '48px',
+            height: '48px',
             borderRadius: '9999px',
             background: '#25D366',
             color: '#fff',
@@ -285,7 +288,8 @@ export default function Layout({
             zIndex: 'var(--z-fixed)',
           }}
         >
-          <span aria-hidden="true">💬</span>
+          {/* WhatsApp glyph as SVG, not an emoji that changes per OS. */}
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
         </a>
       )}
     </>

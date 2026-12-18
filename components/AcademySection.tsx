@@ -11,11 +11,11 @@ interface Props {
 const COPY = {
   id: {
     eyebrow: 'AI ACADEMY',
-    title: 'Belajar AI — *langsung praktek*, bukan teori.',
+    title: 'Belajar AI — *langsung praktik*, bukan teori.',
     subtitle:
       '4 jalur belajar yang dirancang untuk kebutuhan nyata: UMKM, konten, pelajar, dan guru. Dipandu praktisi 10+ tahun di production.',
     cta: 'Lihat Semua Kursus →',
-    statsLabel: 'yang sudah belajar & mempraktekkan',
+    statsLabel: 'yang sudah belajar & mempraktikkan',
     instructorEyebrow: 'DIBIMBING OLEH',
     instructorRole: 'Lead Instructor & Founder BerkahKarya',
     instructorNote: 'Kontributor aktif framework yang dipakai ribuan developer global.',
@@ -54,7 +54,7 @@ export default function AcademySection({ locale }: Props) {
             dangerouslySetInnerHTML={{ __html: c.title
               .split('*')
               .map((part, i) =>
-                i % 2 === 1 ? `<em className="${styles.titleEm}">${part}</em>` : part
+                i % 2 === 1 ? `<em class="${styles.titleEm}">${part}</em>` : part
               )
               .join('') }}
           />
