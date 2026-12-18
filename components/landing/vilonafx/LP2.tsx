@@ -78,7 +78,7 @@ export default function VilonaFxlp2({ locale = 'id' }: { locale?: string }) {
             <p className={s.pipeCap}>Tahap aktif: <strong>{STAGES[stage]}</strong> — siklus berulang untuk tiap kandidat setup</p>
 
             <div className={s.ctaRow}>
-              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP2 - Hero Join">
+              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP2 - Hero Join" service="vilonafx" lpVariant={2}>
                 ✈️ Masuk Channel — Lihat Hasilnya
               </TrackedCTA>
             </div>
@@ -124,7 +124,7 @@ export default function VilonaFxlp2({ locale = 'id' }: { locale?: string }) {
               </div>
             </div>
             <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP2 - Mid Join">
+              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP2 - Mid Join" service="vilonafx" lpVariant={2}>
                 Bandingkan Sendiri — Gabung Gratis →
               </TrackedCTA>
             </div>
@@ -188,14 +188,14 @@ export default function VilonaFxlp2({ locale = 'id' }: { locale?: string }) {
 
         <section className={s.final}>
           <h2>Hasil komando, <span className={s.grad}>langsung di Telegram-mu.</span></h2>
-          <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP2 - Final Join">
+          <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP2 - Final Join" service="vilonafx" lpVariant={2}>
             ✈️ Gabung @vilonaaichanel — Gratis
           </TrackedCTA>
           <p className={s.risk}>Trading berisiko. Tidak ada jaminan profit. Mulai dari akun demo. Jangan bagikan OTP/password.</p>
         </section>
 
         <div className={s.sticky}>
-          <TrackedCTA href={CHANNEL} productName="VilonaFX - LP2 - Sticky Join">✈️ Gabung Channel Gratis</TrackedCTA>
+          <TrackedCTA href={CHANNEL} productName="VilonaFX - LP2 - Sticky Join" service="vilonafx" lpVariant={2}>✈️ Gabung Channel Gratis</TrackedCTA>
         </div>
       </div>
     </Layout>

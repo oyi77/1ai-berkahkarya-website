@@ -42,6 +42,8 @@ export default function LP1({ locale = 'id' }: { locale?: string }) {
                 className={b.btnPrimary}
                 productName="AI Video Studio - LP1 Hero"
                 productId="ai-video-studio-lp1"
+                service="ai-video-studio"
+                lpVariant={1}
               >
                 {locale === 'en' ? '🚀 Try Free Now' : '🚀 Coba Gratis Sekarang'}
               </TrackedCTA>
@@ -116,6 +118,8 @@ export default function LP1({ locale = 'id' }: { locale?: string }) {
               className={b.btnPrimary}
               productName="AI Video Studio - LP1 Footer"
               productId="ai-video-studio-lp1-footer"
+              service="ai-video-studio"
+              lpVariant={1}
             >
               {locale === 'en' ? '🚀 Start Free — 3 Free Credits' : '🚀 Mulai Gratis — 3 Kredit Aktif'}
             </TrackedCTA>

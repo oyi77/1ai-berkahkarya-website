@@ -4,15 +4,15 @@ import React from 'react';
 import { trackAddToCart, trackInitiateCheckout, trackLead } from '@/lib/tracking';
 import { pushLPEvent } from './LPVariantTracker';
 
-interface TrackedCTAProps {
+export interface TrackedCTAProps {
   href: string;
   children: React.ReactNode;
   className?: string;
   productName: string;
   productId?: string;
-  /** LP service slug for A/B ctaClicked attribution (falls back to productId prefix). */
+  /** LP service slug for ctaClicked A/B attribution. Omit for non-AB CTAs. */
   service?: string;
-  /** LP variant number for A/B ctaClicked attribution (falls back to LP{n} in productName). */
+  /** LP variant for ctaClicked A/B attribution. Omit for non-AB CTAs. */
   lpVariant?: number;
   value?: number;
   currency?: string;
@@ -20,8 +20,10 @@ interface TrackedCTAProps {
 }
 
 /**
- * CTA Button with automatic AddToCart tracking
- * Use this for all external links (WhatsApp, SaaS, payment pages)
+ * CTA Button with automatic AddToCart/lead tracking.
+ * ctaClicked A/B attribution fires only when BOTH service and lpVariant are
+ * passed explicitly (mirrors LPVariantTracker props); otherwise it silently
+ * skips — plain <TrackedCTA> is intentionally non-AB.
  */
 export default function TrackedCTA({
   href,
@@ -78,22 +80,10 @@ export default function TrackedCTA({
       }
     }
 
-    // A/B monitor: ctaClicked (explicit service/lpVariant props win;
-    // otherwise derive from productName "… - LP{n} - …" + VilonaFX check,
-    // else productId prefix). Skips plain <TrackedCTA> without attribution.
-    const m = /LP(\d)/i.exec(productName);
-    const variantNum = lpVariant ?? (m ? parseInt(m[1], 10) : undefined);
-    const svcName =
-      service ??
-      (/VilonaFX/i.test(productName) ? 'vilonafx' : productId?.split('-')[0]);
-    if (variantNum !== undefined && svcName) {
-      pushLPEvent({
-        event: 'ctaClicked',
-        lpVariant: variantNum,
-        service: svcName,
-        placement: productName,
-        url: href,
-      });
+    // A/B monitor: explicit service + lpVariant only. No productName parsing,
+    // no productId prefix fallback — plain <TrackedCTA> is intentionally non-AB.
+    if (lpVariant !== undefined && service) {
+      pushLPEvent({ event: 'ctaClicked', lpVariant, service, placement: productName, url: href });
     }
 
     // Continue with navigation (don't prevent default)

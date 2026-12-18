@@ -40,6 +40,8 @@ export default function LP3({ locale = 'id' }: { locale?: string }) {
                 className={b.btnPrimary}
                 productName="AI Video Studio - LP3 Hero"
                 productId="ai-video-studio-lp3"
+                service="ai-video-studio"
+                lpVariant={3}
               >
                 {locale === 'en' ? '😫 Stop Grinding' : '😫 Stop Kerja Rodi'}
               </TrackedCTA>
@@ -115,6 +117,8 @@ export default function LP3({ locale = 'id' }: { locale?: string }) {
               className={b.btnPrimary}
               productName="AI Video Studio - LP3 Footer"
               productId="ai-video-studio-lp3-footer"
+              service="ai-video-studio"
+              lpVariant={3}
             >
               {locale === 'en' ? '😫 I Want to Upgrade' : '😫 Gue Mau Upgrade'}
             </TrackedCTA>

@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "Berkah Karya Digital Marketing & Agency Website — Next.js Bilingual (ID/EN)",
   "scripts": {
-    "build": "next build",
+    "build": "next build && node scripts/generate-sitemap.mjs",
+    "test:sitemap": "node --test scripts/generate-sitemap.test.mjs",
     "prebuild": "python3 scripts/generate-malang-assets.py",
     "start": "next start",
     "lint": "next lint"

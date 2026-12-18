@@ -170,7 +170,7 @@ export default function VilonaFxlp1({ locale = 'id' }: { locale?: string }) {
               Hanya sinyal yang lolos <strong>konsensus 9 engines</strong> yang diteruskan ke channel Telegram.
             </p>
             <div className={s.ctaRow}>
-              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP1 - Hero Join">
+              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP1 - Hero Join" service="vilonafx" lpVariant={1}>
                 ✈️ Gabung Channel Gratis
               </TrackedCTA>
               <a href="#cara" className={s.btnGhost}>Lihat cara kerja ↓</a>
@@ -225,7 +225,7 @@ export default function VilonaFxlp1({ locale = 'id' }: { locale?: string }) {
               <div className={s.msgDim}>❌ EURUSD — DITAHAN (tanpa konsensus, tidak dikirim)</div>
             </div>
             <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP1 - Mid Join">
+              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP1 - Mid Join" service="vilonafx" lpVariant={1}>
                 Lihat Sinyal Asli di Channel →
               </TrackedCTA>
             </div>
@@ -251,7 +251,7 @@ export default function VilonaFxlp1({ locale = 'id' }: { locale?: string }) {
               Bayar QRIS/VA/transfer, aktif otomatis. Ada juga Promo IB diskon 50% (deposit min $100).
             </p>
             <div style={{ textAlign: 'center', marginTop: '1rem' }}>
-              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP1 - Pricing Join">
+              <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP1 - Pricing Join" service="vilonafx" lpVariant={1}>
                 Masuk Channel Dulu — Gratis →
               </TrackedCTA>
             </div>
@@ -293,14 +293,14 @@ export default function VilonaFxlp1({ locale = 'id' }: { locale?: string }) {
         {/* FINAL */}
         <section className={s.final}>
           <h2>Masuk ke channel.<br /><span className={s.grad}>Lihat 9 engines bekerja.</span></h2>
-          <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP1 - Final Join">
+          <TrackedCTA className={s.btnPrimary} href={CHANNEL} productName="VilonaFX - LP1 - Final Join" service="vilonafx" lpVariant={1}>
             ✈️ Gabung @vilonaaichanel — Gratis
           </TrackedCTA>
           <p className={s.risk}>Trading berisiko. Tidak ada jaminan profit. Mulai dari akun demo. Jangan bagikan OTP/password.</p>
         </section>
 
         <div className={s.sticky}>
-          <TrackedCTA href={CHANNEL} productName="VilonaFX - LP1 - Sticky Join">✈️ Gabung Channel Gratis</TrackedCTA>
+          <TrackedCTA href={CHANNEL} productName="VilonaFX - LP1 - Sticky Join" service="vilonafx" lpVariant={1}>✈️ Gabung Channel Gratis</TrackedCTA>
         </div>
       </div>
     </Layout>

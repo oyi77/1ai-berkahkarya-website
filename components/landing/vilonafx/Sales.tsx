@@ -271,6 +271,7 @@ export default function VilonaFxSales({ locale = 'id' }: { locale?: string }) {
               productName={`${PRODUCT} - Hero Channel`}
               productId="vilonafx-sales1-channel"
               service="vilonafx"
+              lpVariant={1}
               variant="secondary"
             >
               <span className={s.ctaSecondary}>✈️ Pantau Channel Dulu</span>
@@ -465,6 +466,7 @@ export default function VilonaFxSales({ locale = 'id' }: { locale?: string }) {
           productName="VilonaFX - Sales1 - Telegram Float"
           productId="vilonafx-sales1-tg-float"
           service="vilonafx"
+          lpVariant={1}
           variant="secondary"
         >
           <span className={s.tgFloat}>
