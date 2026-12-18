@@ -132,3 +132,125 @@ export const VALUE_PROPS = [
 ];
 
 export const WA_PHONE = '6285280000449';
+
+/* ── English ─────────────────────────────────────────────────────────
+   /en/academy used to render the Indonesian page unchanged, because
+   the page received a locale and never used it. These are translations
+   of the courses above, not a different catalog: same ids, same price,
+   same checkout. Emoji stays in the data for the LP components that
+   still read it, but the marketing page doesn't render it. */
+import type { Locale } from './types';
+
+export const COURSES_EN: Course[] = [
+  {
+    id: 'ai-produktivitas',
+    emoji: '',
+    title: 'AI Productivity',
+    tagline: 'Get everyday work done far faster with AI',
+    description:
+      'This class is about using AI on the work you already do. Writing email, making content, analysing data, building a presentation — most of it can be finished in minutes once you know how to ask. It suits professionals, content creators, and anyone who wants to work more efficiently.',
+    topics: [
+      'Prompt engineering, from basics to advanced',
+      'Making written, image, and video content with AI',
+      'Automating repetitive tasks',
+      'Fast data analysis with AI',
+      'Wiring AI into a daily workflow (Google Workspace, Notion, and more)',
+      'Case studies: 10 real work scenarios',
+    ],
+    audience: ['Employees', 'Freelancers', 'Content creators', 'Business owners'],
+    outcomes: [
+      'Produce content far faster with AI',
+      'Automate the repetitive tasks in your week',
+      'Leave with a prompt library you can reuse',
+    ],
+    price: 'Rp 500,000',
+    waText: 'Hello, I am interested in the AI Productivity class. Could you send me the registration details?',
+  },
+  {
+    id: 'meta-ads',
+    emoji: '',
+    title: 'Meta Ads',
+    tagline: 'Facebook and Instagram ads in four weeks',
+    description:
+      'You will learn to plan, run, and optimise Meta ads from zero: audience research, creative briefs, and reading performance properly. It suits business owners, marketers, and anyone who wants more from an ad budget.',
+    topics: [
+      'Meta Ads Manager and Business Suite',
+      'Audience research and buyer personas',
+      'Creative strategy: images, video, and copy that convert',
+      'Pixel and conversion setup (CAPI)',
+      'A/B testing and campaign optimisation',
+      'Reading the metrics: ROAS, CPA, CTR, and the rest',
+      'Retargeting and lookalike audiences',
+    ],
+    audience: ['Business owners', 'Marketers', 'Agencies', 'Freelancers'],
+    outcomes: [
+      'Build and run Meta Ads campaigns on your own',
+      'Read ad data and act on it',
+      'Work from a tested strategy instead of guessing',
+    ],
+    price: 'Rp 500,000',
+    waText: 'Hello, I am interested in the Meta Ads class. Could you send me the registration details?',
+  },
+  {
+    id: 'affiliate-marketing',
+    emoji: '',
+    title: 'Affiliate Marketing',
+    tagline: 'Earn commission without large capital',
+    description:
+      'A tested approach to affiliate marketing, from choosing products to making promotional content and improving conversion. It suits beginners who want to start an online business without holding stock.',
+    topics: [
+      'How affiliate marketing actually works',
+      'Choosing products and programs worth promoting',
+      'Building a platform: blog, social media, YouTube',
+      'Copywriting that converts for affiliate offers',
+      'SEO for affiliate content',
+      'Email marketing for affiliates',
+      'Performance analysis and scaling income',
+    ],
+    audience: ['Beginners', 'Content creators', 'Homemakers', 'Students'],
+    outcomes: [
+      'An affiliate system that can produce ongoing income',
+      'The judgement to pick products with real commission potential',
+      'A promotion strategy that has been tested',
+    ],
+    price: 'Rp 500,000',
+    waText: 'Hello, I am interested in the Affiliate Marketing class. Could you send me the registration details?',
+  },
+  {
+    id: 'ai-coding',
+    emoji: '',
+    title: 'AI Coding',
+    tagline: 'Build applications without memorising code',
+    description:
+      'You will build web and mobile applications with AI coding assistants. You do not need to memorise syntax or be a senior programmer — you need the underlying logic, and the AI helps write the code. It suits beginners who want to learn to code the modern way.',
+    topics: [
+      'Programming logic without manual coding first',
+      'Using AI coding assistants (Cursor, Copilot, Claude)',
+      'Landing pages and simple websites',
+      'Web applications with dynamic data',
+      'APIs and databases',
+      'Deploying an application to the internet',
+      'Case studies: 3 real projects, start to deploy',
+    ],
+    audience: ['Beginners', 'Business owners', 'Product managers', 'Designers'],
+    outcomes: [
+      'Build and deploy a web application yourself',
+      'Use AI coding assistants effectively',
+      'A portfolio of 3 real projects',
+    ],
+    price: 'Rp 500,000',
+    waText: 'Hello, I am interested in the AI Coding class. Could you send me the registration details?',
+  },
+];
+
+export const VALUE_PROPS_EN = [
+  { emoji: '', title: 'One clear price', desc: 'Rp500,000 per class. You pay once, and the skill stays with you.' },
+  { emoji: '', title: 'Weekend schedule', desc: 'Four sessions on Sundays, so class does not collide with work or study.' },
+  { emoji: '', title: 'Online or in person', desc: 'Join from anywhere over Zoom, or come and learn face to face.' },
+  { emoji: '', title: 'You actually build', desc: 'Homework and a final project are required. This is not theory on its own.' },
+  { emoji: '', title: 'Support afterwards', desc: 'One month of support after class ends, and you can ask as much as you need.' },
+  { emoji: '', title: 'A private community', desc: 'A Telegram group for participants, where people share progress with the mentor.' },
+];
+
+export const coursesFor = (locale: Locale) => (locale === 'en' ? COURSES_EN : COURSES);
+export const valuePropsFor = (locale: Locale) => (locale === 'en' ? VALUE_PROPS_EN : VALUE_PROPS);

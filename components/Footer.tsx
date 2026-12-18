@@ -42,13 +42,13 @@ export default function Footer() {
           </p>
           <div className={styles.socials}>
             <a href="https://wa.me/6285732740006" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" onClick={handleWAClick} className={styles.socialIcon}>
-              <span className={styles.socialEmoji}>💬</span>
+              <span className={styles.socialLabel}>WA</span>
             </a>
             <a href="https://t.me/berkahkarya_saas_bot" target="_blank" rel="noopener noreferrer" aria-label="Telegram" onClick={handleTelegramClick} className={styles.socialIcon}>
-              <span className={styles.socialEmoji}>✈️</span>
+              <span className={styles.socialLabel}>TG</span>
             </a>
             <a href="mailto:hello@berkahkarya.org" aria-label="Email" className={styles.socialIcon}>
-              <span className={styles.socialEmoji}>📧</span>
+              <span className={styles.socialLabel}>@</span>
             </a>
           </div>
         </div>
@@ -69,12 +69,14 @@ export default function Footer() {
         <div className={styles.column}>
           <h4>{locale === 'id' ? 'Kontak' : 'Contact'}</h4>
           <ul>
-            <li><a href="https://wa.me/6285732740006" target="_blank" rel="noopener noreferrer" onClick={handleWAClick}>📱 WhatsApp</a></li>
-            <li><a href="https://t.me/berkahkarya_saas_bot" target="_blank" rel="noopener noreferrer" onClick={handleTelegramClick}>✈️ Telegram Bot</a></li>
-            <li><a href="mailto:hello@berkahkarya.org">📧 hello@berkahkarya.org</a></li>
+            <li><a href="https://wa.me/6285732740006" target="_blank" rel="noopener noreferrer" onClick={handleWAClick}>WhatsApp</a></li>
+            <li><a href="https://t.me/berkahkarya_saas_bot" target="_blank" rel="noopener noreferrer" onClick={handleTelegramClick}>Telegram Bot</a></li>
+            <li><a href="mailto:hello@berkahkarya.org">hello@berkahkarya.org</a></li>
           </ul>
           <div className={styles.pages}>
             <a href={`/${locale}/team`}>{locale === 'id' ? 'Tim Kami' : 'Our Team'}</a>
+            <a href={`/${locale}/pricing`}>{locale === 'id' ? 'Harga' : 'Pricing'}</a>
+            <a href={`/${locale}/academy`}>Academy</a>
             <a href={`/${locale}/contact`}>{locale === 'id' ? 'Hubungi Kami' : 'Contact Us'}</a>
             <a href={`/${locale}/privacy-policy`}>{locale === 'id' ? 'Kebijakan Privasi' : 'Privacy Policy'}</a>
             <a href={`/${locale}/terms-of-service`}>{locale === 'id' ? 'Ketentuan Layanan' : 'Terms of Service'}</a>
@@ -92,7 +94,7 @@ export default function Footer() {
             <p>Jawa Timur, Indonesia</p>
           </div>
           <p className={styles.hours}>
-            {locale === 'id' ? '🕐 AI aktif 24/7 — respon <2 detik' : '🕐 AI active 24/7 — response <2 sec'}
+            {locale === 'id' ? 'Sistem AI aktif 24/7 · manusia Senin–Jumat 09:00–18:00 WIB' : 'AI systems run 24/7 · humans Mon–Fri 09:00–18:00 WIB (GMT+7)'}
           </p>
         </div>
       </div>

@@ -19,17 +19,17 @@ export default function EcosystemShowcase({ title, subtitle, items, startingItem
     <section className={styles.section} id="ekosistem" aria-labelledby="ecosystem-title">
       <div className={styles.wrap}>
         <div className={`animate-on-scroll ${styles.heading}`} data-animate="fade-up">
-          <span className={styles.eyebrow}>{eyebrow || (isId ? 'EKOSISTEM' : 'ECOSYSTEM')}</span>
+          <span className="eyebrow">{eyebrow || (isId ? 'EKOSISTEM' : 'ECOSYSTEM')}</span>
           <h2 id="ecosystem-title" className={styles.title}>{title}</h2>
           <p className={styles.subtitle}>{subtitle}</p>
         </div>
 
         <div className={styles.bento}>
           {items.map((item, idx) => {
-            // Bento sizing: first item is large, 3rd and 5th are medium
-            let sizeClass = styles.card;
-            if (idx === 0) sizeClass = `${styles.card} ${styles.cardLarge}`;
-            else if (idx === 2 || idx === 4) sizeClass = `${styles.card} ${styles.cardMedium}`;
+            // Equal cards. The bento spans left 1AI Content half empty
+            // and Career worse, and the size differences didn't mean
+            // anything — they were index arithmetic, not importance.
+            const sizeClass = styles.card;
 
             return (
               <a
@@ -52,23 +52,25 @@ export default function EcosystemShowcase({ title, subtitle, items, startingItem
                       src={item.shot}
                       alt={`${item.name} dashboard`}
                       className={styles.screenshot}
+                      width={1440}
+                      height={900}
                       loading="lazy"
                     />
-                    <div className={styles.screenshotOverlay}>
-                      <span className={styles.screenshotUrl}>{item.url}</span>
-                      {item.status === 'live' && <span className={styles.screenshotBadge}>LIVE</span>}
-                    </div>
                   </div>
                 ) : (
                   <span
                     className={`${styles.iconTile} ${item.status === 'starting' ? styles.iconTileStarting : ''}`}
                     aria-hidden="true"
                   >
-                    {item.emoji}
-                    <span className={styles.iconDot} />
+                    {/* No screenshot yet for this product, so it gets
+                        its initials rather than an emoji in a box. */}
+                    {item.name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}
                   </span>
                 )}
-                <span className={styles.category}>{item.category}</span>
+                <span className={styles.category}>
+                  {item.status === 'live' && <span className={styles.liveDot} aria-hidden="true" />}
+                  {item.category}{item.status === 'live' ? ' · LIVE' : ''}
+                </span>
                 <h3 className={styles.name}>{item.name}</h3>
                 <span className={styles.tagline}>{item.tagline}</span>
                 <p className={styles.desc}>{item.description}</p>

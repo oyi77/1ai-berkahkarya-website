@@ -5,9 +5,9 @@
 
 /* ── Footer Container ── */
 .footer {
-  background: #0a0a0c;
+  background: var(--bg-elevated);
   padding: var(--space-10) 0 var(--space-6);
-  margin-top: var(--space-12);
+  /* No margin-top: it was 96px of unexplained black above the footer. */
   position: relative;
 }
 
@@ -50,11 +50,9 @@
   color: var(--text);
 }
 
-.logoKarya {
-  color: var(--margin-red);
-  font-style: italic;
-  font-weight: 400;
-}
+/* Same wordmark as the header. The legacy italic-serif "Karya" was
+   a second logo treatment for the same company. */
+.logoKarya { color: var(--accent); }
 
 .tagline {
   font-family: var(--font-body);
@@ -75,8 +73,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: rgba(255, 255, 255, 0.05);
   color: rgba(255, 255, 255, 0.6);
   font-size: var(--text-sm);
@@ -88,9 +86,9 @@
 }
 
 .socialIcon:hover {
-  background: rgba(241, 241, 239, 0.15);
-  color: #fff;
-  border-color: rgba(241, 241, 239, 0.4);
+  background: var(--accent-subtle);
+  color: var(--accent);
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -98,8 +96,11 @@
   transform: translateY(0);
 }
 
-.socialEmoji {
-  font-size: 1rem;
+.socialLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   line-height: 1;
 }
 
@@ -131,8 +132,8 @@
 
 .column ul a {
   display: block;
-  padding: 0.35rem 0;
-  min-height: 24px;
+  padding: 0.55rem 0;
+  min-height: 40px;
   font-family: var(--font-body);
   font-size: var(--text-sm);
   color: rgba(255, 255, 255, 0.5);
@@ -155,8 +156,9 @@
 /* ── Pages Links ── */
 .pages {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
   margin-top: var(--space-3);
 }
 
@@ -165,14 +167,14 @@
   font-size: var(--text-sm);
   color: var(--text-muted);
   padding: 0.35rem 0.4rem;
-  min-height: 24px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   transition: color var(--duration-fast) var(--ease-out);
 }
 
 .pages a:hover {
-  color: var(--margin-red);
+  color: var(--accent);
 }
 
 /* ── Address ── */
@@ -235,7 +237,7 @@
 }
 
 .network a:hover {
-  color: var(--margin-red);
+  color: var(--accent);
 }
 
 /* ── Back to Top Button ── */
@@ -296,10 +298,7 @@
     text-align: center;
   }
 
-  .backToTop {
-    bottom: 1.5rem;
-    right: 1.5rem;
-    width: 44px;
-    height: 44px;
-  }
+  /* Two floating controls on a 390px screen is one too many, and the
+     WhatsApp button is the one that earns its place. */
+  .backToTop { display: none; }
 }

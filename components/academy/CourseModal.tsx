@@ -1,184 +1,86 @@
-import type { Course } from './types';
-import { overlayStyle, modalStyle, closeBtnStyle, tagStyle, btnPrimary } from './styles';
+'use client';
+
+import { useEffect } from 'react';
+import type { Course, Locale } from './types';
 import { WA_PHONE } from './data';
+import page from '@/styles/marketing-page.module.css';
+import styles from './academy.module.css';
 
 export function CourseModal({
   course,
+  locale,
   onClose,
 }: {
   course: Course;
+  locale: Locale;
   onClose: () => void;
 }) {
+  const isId = locale === 'id';
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   return (
     <div
-      style={overlayStyle}
-      onClick={(e: React.MouseEvent) => {
+      className={styles.overlay}
+      role="dialog"
+      aria-modal="true"
+      aria-label={course.title}
+      onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div style={modalStyle}>
-        {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            marginBottom: '1.5rem',
-          }}
-        >
+      <div className={styles.modal}>
+        <div className={styles.modalHead}>
           <div>
-            <span style={{ fontSize: '2rem' }}>{course.emoji}</span>
-            <h3
-              style={{
-                margin: '0.5rem 0 0',
-                color: '#fff',
-                fontSize: '1.35rem',
-              }}
-            >
-              {course.title}
-            </h3>
-            <p
-              style={{
-                margin: '0.25rem 0 0',
-                color: 'rgba(255,255,255,0.6)',
-                fontSize: '0.85rem',
-              }}
-            >
-              {course.tagline}
-            </p>
+            <h3 className={page.sectionTitle} style={{ marginBottom: 'var(--space-2)' }}>{course.title}</h3>
+            <p className={styles.tagline} style={{ margin: 0 }}>{course.tagline}</p>
           </div>
-          <button onClick={onClose} style={closeBtnStyle}>
+          <button type="button" className={styles.close} onClick={onClose} aria-label={isId ? 'Tutup' : 'Close'}>
             ✕
           </button>
         </div>
 
-        {/* Description */}
-        <p
-          style={{
-            color: 'rgba(255,255,255,0.7)',
-            fontSize: '0.9rem',
-            lineHeight: 1.7,
-            marginBottom: '1.5rem',
-          }}
-        >
-          {course.description}
-        </p>
+        <p className={page.cardDesc}>{course.description}</p>
 
-        {/* Yang Akan Dipelajari */}
-        <div style={{ marginBottom: '1.5rem' }}>
-          <h4
-            style={{
-              color: '#fff',
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              marginBottom: '0.75rem',
-            }}
-          >
-            📚 Yang Akan Dipelajari
-          </h4>
-          <ul
-            style={{
-              margin: 0,
-              paddingLeft: '1.25rem',
-              color: 'rgba(255,255,255,0.7)',
-              fontSize: '0.85rem',
-              lineHeight: 2,
-            }}
-          >
-            {course.topics.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
+        <h4>{isId ? 'Yang akan dipelajari' : 'What you will learn'}</h4>
+        <ul className={styles.modalList}>
+          {course.topics.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+
+        <h4>{isId ? 'Cocok untuk' : 'Who it suits'}</h4>
+        <div className={styles.tagRow}>
+          {course.audience.map((a) => (
+            <span key={a} className={styles.tag}>{a}</span>
+          ))}
         </div>
 
-        {/* Cocok Untuk */}
-        <div style={{ marginBottom: '1.5rem' }}>
-          <h4
-            style={{
-              color: '#fff',
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              marginBottom: '0.75rem',
-            }}
-          >
-            🎯 Cocok Untuk
-          </h4>
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-            {course.audience.map((a) => (
-              <span key={a} style={tagStyle}>
-                {a}
-              </span>
-            ))}
-          </div>
-        </div>
+        <h4>{isId ? 'Hasil akhir' : 'What you leave with'}</h4>
+        <ul className={styles.modalList}>
+          {course.outcomes.map((o) => (
+            <li key={o}>{o}</li>
+          ))}
+        </ul>
 
-        {/* Hasil Akhir */}
-        <div style={{ marginBottom: '1.5rem' }}>
-          <h4
-            style={{
-              color: '#fff',
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              marginBottom: '0.75rem',
-            }}
-          >
-            ✅ Hasil Akhir
-          </h4>
-          <ul
-            style={{
-              margin: 0,
-              paddingLeft: '1.25rem',
-              color: 'rgba(255,255,255,0.7)',
-              fontSize: '0.85rem',
-              lineHeight: 2,
-            }}
-          >
-            {course.outcomes.map((o) => (
-              <li key={o}>{o}</li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Price & CTA */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-            flexWrap: 'wrap',
-            paddingTop: '1.25rem',
-            borderTop: '1px solid rgba(255,255,255,0.06)',
-          }}
-        >
-          <div>
-            <p
-              style={{
-                margin: 0,
-                color: 'rgba(255,255,255,0.5)',
-                fontSize: '0.8rem',
-              }}
-            >
-              Harga
-            </p>
-            <p
-              style={{
-                margin: '0.15rem 0 0',
-                color: '#fff',
-                fontSize: '1.5rem',
-                fontWeight: 700,
-              }}
-            >
-              {course.price}
-            </p>
+        <div className={styles.courseFoot} style={{ marginTop: 'var(--space-7)' }}>
+          <div className={styles.priceRow}>
+            <span className={styles.price}>{course.price}</span>
+            <span className={styles.perClass}>{isId ? 'per kelas' : 'per class'}</span>
           </div>
           <a
+            className={page.btnPrimary}
             href={`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(course.waText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            style={btnPrimary}
           >
-            💬 Daftar Kelas {course.title} Sekarang
+            {isId ? `Daftar kelas ${course.title} →` : `Enrol in ${course.title} →`}
           </a>
         </div>
       </div>

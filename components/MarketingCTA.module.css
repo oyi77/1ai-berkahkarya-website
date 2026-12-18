@@ -10,14 +10,14 @@
   z-index: 1;
   max-width: var(--container-lg);
   margin: 0 auto;
-  padding: calc(var(--section-py) * 1.5) var(--section-px);
+  padding: var(--section-py) var(--section-px);
   text-align: center;
 }
 
 .title {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
+  font-size: var(--title-section);
+  font-weight: 600;
   color: var(--text);
   margin: 0 auto var(--space-4);
   max-width: 720px;
@@ -28,7 +28,7 @@
 .description {
   font-family: var(--font-body);
   font-size: var(--text-lg);
-  color: var(--text-white-85);
+  color: var(--text-muted);
   line-height: 1.6;
   margin: 0 auto var(--space-7);
   max-width: 560px;
@@ -41,21 +41,22 @@
   font-family: var(--font-ui);
   font-size: var(--text-base);
   font-weight: 600;
-  color: var(--ink);
-  background: var(--paper-2);
-  border: 1px solid var(--paper-2);
-  border-radius: var(--radius-lg);
+  /* Was #111111 on a #111111 section — legacy light tokens remapped
+     onto dark, so the closing CTA was floating text until hover. */
+  color: var(--accent-ink);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
   padding: var(--space-4) var(--space-8);
+  min-height: 52px;
   text-decoration: none;
-  transition: all 0.3s var(--ease-out-expo);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .button:hover {
-  background: var(--margin-red);
-  border-color: var(--margin-red);
-  color: var(--paper-2);
-  transform: translateY(-3px);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-ink);
 }
 
 .button:focus-visible {
@@ -63,8 +64,3 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 640px) {
-  .title {
-    font-size: var(--text-3xl);
-  }
-}
