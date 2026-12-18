@@ -38,7 +38,7 @@ Pre-ship gate:
 cat ~/.1ai/core/GATE.md
 ```
 
-If `~/.11ai` or auto-load is missing, run:
+If `~/.1ai` or auto-load is missing, run:
 ```bash
 bash ~/.1ai/scripts/setup-dev.sh
 ```
