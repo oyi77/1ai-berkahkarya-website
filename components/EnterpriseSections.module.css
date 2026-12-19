@@ -34,6 +34,41 @@
   color: var(--ink);
 }
 
+/* ── Company film ───────────────────────────────────────────────────
+   The frame borrows the flagship card's border and radius, and the
+   16/9 box is reserved before anything loads, so the poster, the
+   video, and the native controls all land in the same rectangle —
+   no layout shift on load or on play. The play button covers the
+   whole frame (the tap target is the film, not a 64px circle), but
+   the visible control sits bottom-left: the poster's quote owns the
+   centre, and a centred disc would cover the words it's selling. */
+.filmFrame { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--rule-strong); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-elevated); }
+.film { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--bg); }
+.filmPlay { position: absolute; inset: 0; display: flex; align-items: flex-end; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; text-align: left; }
+.filmPlayBar { display: flex; align-items: center; gap: var(--space-4); width: 100%; padding: var(--space-6); background: linear-gradient(180deg, transparent, rgba(10, 10, 10, .82)); }
+.filmPlayIcon { display: grid; place-items: center; flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.filmPlayIcon svg { margin-left: 3px; }
+.filmPlay:hover .filmPlayIcon { background: var(--accent-hover); }
+.filmPlayLabel { display: flex; align-items: baseline; gap: var(--space-3); color: var(--text); font-weight: 600; font-size: var(--text-lg); }
+.filmDuration { font-family: var(--font-mono); font-size: .8125rem; font-weight: 500; letter-spacing: .06em; color: var(--accent); }
+.filmPlay:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .filmPlayIcon { transition: background-color .2s ease, transform .2s ease; }
+  .filmPlay:hover .filmPlayIcon { transform: scale(1.05); }
+}
+@media (max-width: 640px) {
+  .filmPlayBar { padding: var(--space-4); gap: var(--space-3); }
+  .filmPlayIcon { width: 52px; height: 52px; }
+}
+.filmMeta { font-family: var(--font-mono); font-size: .75rem; line-height: 1.6; color: var(--text-subtle); margin: var(--space-3) 0 0; max-width: none; }
+.filmTranscript { margin-top: var(--space-2); }
+.filmTranscript summary { display: inline-flex; align-items: center; min-height: 44px; padding: var(--space-2) 0; color: var(--accent); font-weight: 600; cursor: pointer; }
+.filmTranscript summary::after { content: '\25BE'; margin-left: var(--space-2); font-size: .8em; }
+.filmTranscript[open] summary::after { content: '\25B4'; }
+.filmTranscript summary:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 4px; }
+.filmTranscript summary:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+.filmTranscript ol { margin: var(--space-2) 0 0; padding-left: var(--space-5); max-width: 60ch; color: var(--text-muted); line-height: 1.7; }
+
 /* Flagship product card. The whole card is the target, via the one
    real link stretched over it, instead of underlined text with no
    padding being the only clickable thing. */

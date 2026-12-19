@@ -58,6 +58,7 @@ Do NOT add the rules repo as a git submodule. Update rules centrally, then run/s
 - TrackedCTA attribution uses explicit service/lpVariant props only; productName regex fallback removed.
 - Scalev checkout supports tier preselection via `?tier=<value>`; no hardcoded variant map.
 - All conversions tracked across WhatsApp/Telegram (lead) and Scalev/checkout (purchase) using GA4/Meta/TikTok CAPI via GTM server-side.
+- Homepage company film (`public/videos/berkahkarya-enterprise.mp4`, `EnterpriseFilm` in `components/EnterpriseSections.tsx`) bakes in the product counts (11 of 13 live) and the four flagship names. If `data/ecosystem-saas.ts` counts or the flagship set change, the film, its `.vtt` tracks, and `FILM_TRANSCRIPT` must be re-rendered/updated together — the rest of the homepage derives counts from data and would otherwise disagree with the film.
 
 ## Commands
 - Dev:   `npm run dev`

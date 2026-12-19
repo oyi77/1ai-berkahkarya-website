@@ -7,7 +7,7 @@ import EcosystemShowcase from '@/components/EcosystemShowcase';
 import MarketingCTA from '@/components/MarketingCTA';
 import { ecosystemSaasData } from '@/data/ecosystem-saas';
 import MarketingHeader from '@/components/MarketingHeader';
-import { FlagshipProducts, Operations, Capabilities, AcademyCompact } from '@/components/EnterpriseSections';
+import { EnterpriseFilm, FlagshipProducts, Operations, Capabilities, AcademyCompact } from '@/components/EnterpriseSections';
 
 type Locale = 'id' | 'en';
 
@@ -142,6 +142,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         }}
       />
 
+      <EnterpriseFilm locale={locale} />
       <FlagshipProducts locale={locale} items={flagship} />
       <Operations locale={locale} />
       <Capabilities locale={locale} />
