@@ -34,7 +34,9 @@ export default function EcosystemShowcase({ title, subtitle, items, startingItem
             return (
               <a
                 key={item.name}
-                href={item.url}
+                href={item.demoLive === false
+                  ? `https://wa.me/6285732740006?text=${encodeURIComponent(isId ? `Halo, saya mau minta demo terpandu ${item.name}.` : `Hello, I would like a guided demo of ${item.name}.`)}`
+                  : item.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`animate-on-scroll ${sizeClass} ${item.status === 'starting' ? styles.cardStarting : ''}`}
@@ -76,7 +78,7 @@ export default function EcosystemShowcase({ title, subtitle, items, startingItem
                 <p className={styles.desc}>{item.description}</p>
                 <span className={styles.highlight}>{item.highlight}</span>
                 <span className={styles.link}>
-                  <span className={styles.linkText}>{item.status === 'live' ? (isId ? 'Buka demo live' : 'Open live demo') : (isId ? 'Belum dibuka untuk demo' : 'Not open for demo yet')}</span>
+                  <span className={styles.linkText}>{item.status === 'live' && item.demoLive !== false ? (isId ? 'Buka demo live' : 'Open live demo') : (isId ? 'Demo terpandu — hubungi kami' : 'Guided demo — contact us')}</span>
                   <span className={styles.linkArrow} aria-hidden="true">→</span>
                 </span>
               </a>

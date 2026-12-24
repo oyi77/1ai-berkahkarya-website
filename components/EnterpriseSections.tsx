@@ -198,8 +198,8 @@ export function FlagshipProducts({
         </h2>
         <p className={styles.subtitle}>
           {isId
-            ? 'Semuanya live dan bisa dibuka sekarang. Tidak ada demo yang diatur panggungnya — ini sistem yang sama yang kami operasikan setiap hari.'
-            : 'All four are live and open right now. No staged demos — these are the same systems we operate every day.'}
+            ? 'Yang demonya terbuka bisa Anda buka sekarang; yang belum, kami tunjukkan langsung lewat demo terpandu. Tidak ada demo yang diatur panggungnya — ini sistem yang sama yang kami operasikan setiap hari.'
+            : 'The open demos can be opened right now; for the rest, we show you the system in a guided demo. No staged demos — these are the same systems we operate every day.'}
         </p>
         <div className={styles.grid2}>
           {items.map((item) => (
@@ -224,15 +224,31 @@ export function FlagshipProducts({
                   {FLAGSHIP_COPY[item.name]?.[locale] || item.description}
                 </p>
                 <p className={styles.highlight}>{item.highlight}</p>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${styles.link} ${styles.stretched}`}
-                  onClick={() => trackCTAClick('flagship', item.url)}
-                >
-                  {isId ? 'Buka demo live' : 'Open live demo'} →
-                </a>
+                {item.demoLive === false ? (
+                  <a
+                    href={`https://wa.me/6285732740006?text=${encodeURIComponent(
+                      isId
+                        ? `Halo, saya mau minta demo terpandu ${item.name}.`
+                        : `Hello, I would like a guided demo of ${item.name}.`,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${styles.link} ${styles.stretched}`}
+                    onClick={() => trackCTAClick('flagship', `demo-request:${item.name}`)}
+                  >
+                    {isId ? 'Minta demo terpandu' : 'Request a guided demo'} →
+                  </a>
+                ) : (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${styles.link} ${styles.stretched}`}
+                    onClick={() => trackCTAClick('flagship', item.url)}
+                  >
+                    {isId ? 'Buka demo live' : 'Open live demo'} →
+                  </a>
+                )}
               </div>
             </article>
           ))}

@@ -16,6 +16,13 @@ export interface SaasProduct {
   highlight: string;
   status: SaasStatus;
   shot: string | null;
+  /**
+   * false = product runs but its public demo UI is not reachable right now
+   * (verified 2026-12-24: ai.berkahkarya.org root 404s into the wrong
+   * upstream, social.aitradepulse.com frontend is down). Cards then offer
+   * "request a demo" instead of linking to a dead page. Omit = demo live.
+   */
+  demoLive?: boolean;
 }
 
 export const ecosystemSaasData = {
@@ -150,6 +157,7 @@ export const ecosystemSaasData = {
           highlight: 'Approval manusia sebelum tayang',
           status: 'live',
           shot: '/ecosystem/social.webp',
+          demoLive: false,
         },
         {
           emoji: '🔌',
@@ -162,6 +170,7 @@ export const ecosystemSaasData = {
           highlight: 'Harga terbaik per model',
           status: 'live',
           shot: '/ecosystem/marketplace.webp',
+          demoLive: false,
         },
         {
           emoji: '💳',
@@ -453,6 +462,7 @@ export const ecosystemSaasData = {
           highlight: 'Human approval before publishing',
           status: 'live',
           shot: '/ecosystem/social.webp',
+          demoLive: false,
         },
         {
           emoji: '🔌',
@@ -465,6 +475,7 @@ export const ecosystemSaasData = {
           highlight: 'Best price per model',
           status: 'live',
           shot: '/ecosystem/marketplace.webp',
+          demoLive: false,
         },
         {
           emoji: '💳',
