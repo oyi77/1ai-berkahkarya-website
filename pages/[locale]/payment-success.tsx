@@ -91,7 +91,7 @@ export default function PaymentSuccess({ locale }: { locale: Locale }) {
           // download links for a cohort-class SKU.
           if (stored.fulfillment_type !== 'cohort_class') {
             try {
-              const lr = await fetch(`/api/download-links?sku=${encodeURIComponent(stored.sku || '')}`);
+              const lr = await fetch(`/api/download-links?sku=${encodeURIComponent(stored.sku || '')}&ref=${encodeURIComponent(stored.ref || '')}`);
               const ld = (await lr.json()) as { links?: DownloadLink[] };
               if (!cancelled) setLinks(Array.isArray(ld.links) ? ld.links : []);
             } catch {
