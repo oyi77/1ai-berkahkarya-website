@@ -83,8 +83,8 @@ export function EnterpriseFilm({ locale }: { locale: Locale }) {
         </h2>
         <p className={styles.subtitle}>
           {isId
-            ? 'Empat produk unggulan, cara kami mengoperasikannya, dan jalan dari demo ke production. Detailnya ada tepat di bawah film ini, dan setiap produk bisa dibuka langsung.'
-            : 'The four flagship products, how we operate them, and the path from demo to production. The film is in Indonesian, with English subtitles in the player controls; the detail follows right below it, and every product opens live.'}
+            ? 'Empat produk unggulan, cara kami mengoperasikannya, dan jalan dari demo ke production. Detailnya ada tepat di bawah film ini.'
+            : 'The four flagship products, how we operate them, and the path from demo to production. The film is in Indonesian, with English subtitles in the player controls; the detail follows right below it.'}
         </p>
         <div className={styles.filmFrame}>
           <video
@@ -366,8 +366,8 @@ export function Operations({ locale }: { locale: Locale }) {
 const CAPABILITIES = [
   {
     service: 'one-ai',
-    id: { name: '1AI Gateway', desc: 'Akses ChatGPT, Gemini, Claude, dan 50+ model AI lewat satu API.' },
-    en: { name: '1AI Gateway', desc: 'Access ChatGPT, Gemini, Claude, and 50+ AI models through one API.' },
+    id: { name: '1AI Gateway', desc: 'Akses ChatGPT, Gemini, Claude, dan model AI lain lewat satu API.' },
+    en: { name: '1AI Gateway', desc: 'Access ChatGPT, Gemini, Claude, and other AI models through one API.' },
   },
   {
     service: 'ai-agent-pro',
@@ -429,16 +429,16 @@ export function Capabilities({ locale }: { locale: Locale }) {
 
 const TRACKS = {
   id: [
-    { name: 'AI Agent untuk UMKM', meta: '12 kursus · Level: Pemula → Mahir' },
-    { name: 'AI untuk Pembuatan Konten', meta: '10 kursus · Level: Pemula → Expert' },
-    { name: 'Belajar AI untuk Pelajar', meta: '8 kursus · SD · SMP · SMA' },
-    { name: 'AI untuk Guru & Pendidik', meta: '9 kursus · Semua level guru' },
+    { name: 'AI Agent untuk UMKM', meta: 'Level: Pemula → Mahir' },
+    { name: 'AI untuk Pembuatan Konten', meta: 'Level: Pemula → Expert' },
+    { name: 'Belajar AI untuk Pelajar', meta: 'SD · SMP · SMA' },
+    { name: 'AI untuk Guru & Pendidik', meta: 'Semua level guru' },
   ],
   en: [
-    { name: 'AI Agents for SMEs', meta: '12 courses · Level: Beginner → Advanced' },
-    { name: 'AI for Content Creation', meta: '10 courses · Level: Beginner → Expert' },
-    { name: 'AI for Students', meta: '8 courses · Elementary · Middle · High school' },
-    { name: 'AI for Teachers & Educators', meta: '9 courses · All teaching levels' },
+    { name: 'AI Agents for SMEs', meta: 'Level: Beginner → Advanced' },
+    { name: 'AI for Content Creation', meta: 'Level: Beginner → Expert' },
+    { name: 'AI for Students', meta: 'Elementary · Middle · High school' },
+    { name: 'AI for Teachers & Educators', meta: 'All teaching levels' },
   ],
 } as const;
 
@@ -453,8 +453,8 @@ export function AcademyCompact({ locale }: { locale: Locale }) {
         </h2>
         <p className={styles.subtitle}>
           {isId
-            ? '39+ kursus praktik dalam 4 jalur, dipandu praktisi dengan 10+ tahun pengalaman production. Jalur yang sama yang kami pakai untuk melatih operator sistem kami sendiri.'
-            : '39+ hands-on courses across 4 tracks, taught by a practitioner with 10+ years in production. The same tracks we use to train operators of our own systems.'}
+            ? 'Kursus praktik dalam 4 jalur, dipandu praktisi dengan 10+ tahun pengalaman production. Jalur yang sama yang kami pakai untuk melatih operator sistem kami sendiri.'
+            : 'Hands-on courses across 4 tracks, taught by a practitioner with 10+ years in production. The same tracks we use to train operators of our own systems.'}
         </p>
         <div className={styles.grid2}>
           {TRACKS[locale].map((track) => (

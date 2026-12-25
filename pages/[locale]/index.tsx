@@ -137,8 +137,8 @@ export default function HomePage({ locale }: { locale: Locale }) {
           src: '/ecosystem/marketplace.webp',
           alt: '1AI Marketplace dashboard',
           caption: isId
-            ? '1AI Marketplace — dashboard live di ai.berkahkarya.org'
-            : '1AI Marketplace — live dashboard at ai.berkahkarya.org',
+            ? '1AI Marketplace — satu API untuk semua model AI'
+            : '1AI Marketplace — one API for every AI model',
         }}
       />
 

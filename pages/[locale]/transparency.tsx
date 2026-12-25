@@ -1,7 +1,7 @@
 import { GetStaticPaths, GetStaticProps } from 'next';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area } from 'recharts';
 import Layout from '@/components/Layout';
 import { transparencyData } from '@/data/transparencyData';
+import { ecosystemSaasData } from '@/data/ecosystem-saas';
 
 type Locale = 'id' | 'en';
 
@@ -13,69 +13,6 @@ export const getStaticPaths: GetStaticPaths = async () => ({
 export const getStaticProps: GetStaticProps = async ({ params }) => ({
   props: { locale: (params?.locale as Locale) || 'id' },
 });
-
-interface RevenueChartDataPoint {
-  month: string;
-  mrr: number;
-}
-
-function RevenueChart({ data, locale }: { data: readonly RevenueChartDataPoint[]; locale: Locale }) {
-  const isId = locale === 'id';
-  return (
-    <div style={{ width: '100%', height: 350 }}>
-      <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 0 }}>
-          <defs>
-            <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0} />
-            </linearGradient>
-          </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
-          <XAxis
-            dataKey="month"
-            stroke="var(--text-inverse-subtle)"
-            fontSize={12}
-            fontFamily="var(--font-ui)"
-            tickLine={false}
-            axisLine={{ stroke: 'rgba(255,255,255,0.1)' }}
-            tick={{ fill: 'var(--text-inverse-muted)' }}
-          />
-          <YAxis
-            stroke="var(--text-inverse-subtle)"
-            fontSize={12}
-            fontFamily="var(--font-ui)"
-            tickLine={false}
-            axisLine={false}
-            tick={{ fill: 'var(--text-inverse-muted)' }}
-            tickFormatter={(value) => isId ? `Rp ${(value/1000).toFixed(1)}M` : `$${(value/1000).toFixed(1)}K`}
-          />
-          <Tooltip
-            contentStyle={{
-              background: 'var(--surface-2)',
-              border: '1px solid var(--border-default)',
-              borderRadius: 'var(--radius-md)',
-              boxShadow: 'var(--shadow-lg)',
-            }}
-            labelStyle={{ color: 'var(--text-inverse)', fontFamily: 'var(--font-ui)' }}
-            itemStyle={{ color: 'var(--color-primary)', fontWeight: 700 }}
-            formatter={(value: number) => [isId ? `Rp ${(value/1000).toFixed(1)}M` : `$${(value/1000).toFixed(1)}K`, 'MRR']}
-          />
-          <Area
-            type="monotone"
-            dataKey="mrr"
-            stroke="var(--color-primary)"
-            strokeWidth={2}
-            fillOpacity={1}
-            fill="url(#revenueGradient)"
-            dot={false}
-            activeDot={{ r: 6, strokeWidth: 2, stroke: 'var(--color-primary)', fill: 'var(--surface-0)' }}
-          />
-        </LineChart>
-      </ResponsiveContainer>
-    </div>
-  );
-}
 
 function MetricCard({ label, value, description, color }: { label: string; value: string; description?: string; color?: string }) {
   return (
@@ -232,6 +169,8 @@ function FAQItem({ item, index }: { item: typeof transparencyData.id.faq.items[0
 export default function TransparencyPage({ locale }: { locale: Locale }) {
   const d = transparencyData[locale];
   const isId = locale === 'id';
+  // Live count derives from the same product data as the homepage.
+  const liveCount = ecosystemSaasData.id.products.items.filter((i) => i.status === 'live').length;
 
   return (
     <Layout title={d.meta.title} description={d.meta.description}>
@@ -254,7 +193,7 @@ export default function TransparencyPage({ locale }: { locale: Locale }) {
       <section className="dark-bg" style={{ padding: 'var(--space-10) var(--space-6)', borderTop: '1px solid var(--border-default)' }}>
         <div style={{ maxWidth: 'var(--container-xl)', margin: '0 auto' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 'var(--space-6)' }}>
-            <MetricCard label={isId ? 'Produk Live' : 'Live Products'} value="10" />
+            <MetricCard label={isId ? 'Produk Live' : 'Live Products'} value={String(liveCount)} />
             <MetricCard label="VC" value="0" />
             <MetricCard label="Founder" value="1" />
             <MetricCard label="Bilingual" value="ID/EN" />
