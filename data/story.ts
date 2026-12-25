@@ -15,8 +15,8 @@ export const storyData = {
       title: 'Budaya yang Membedakan BerkahKarya dari Startup AI Lainnya',
       items: [
         {
-          title: 'Angka Nyata, Bukan Pitch Deck',
-          desc: 'Kami membangun untuk customer, bukan investor. Setiap fitur dibangun karena ada permintaan pasar, bukan untuk demo fundraising. Revenue tracking terbuka; tidak disebutkan project yang gagal, tetapi culture-nya honest.',
+          title: 'Status Apa Adanya, Bukan Pitch Deck',
+          desc: 'Kami membangun untuk customer, bukan investor. Setiap fitur dibangun karena ada permintaan pasar, bukan untuk demo fundraising. Status produk kami catat apa adanya, termasuk yang belum live.',
         },
         {
           title: 'Autonomy Sebagai Design Principle',
@@ -108,8 +108,8 @@ export const storyData = {
       title: 'What Makes BerkahKarya Different from Other AI Startups',
       items: [
         {
-          title: 'Real Numbers, Not Pitch Decks',
-          desc: 'We build for customers, not investors. Every feature is built because there is market demand, not for fundraising demos. Revenue tracking is open. We do not fake; we just keep the culture honest.',
+          title: 'Honest Status, Not Pitch Decks',
+          desc: 'We build for customers, not investors. Every feature is built because there is market demand, not for fundraising demos. Product status is recorded as it is, including what is not live yet.',
         },
         {
           title: 'Autonomy as Design Principle',

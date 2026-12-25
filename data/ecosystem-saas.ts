@@ -284,7 +284,7 @@ export const ecosystemSaasData = {
       principles: [
         {
           emoji: '📐',
-          title: 'Angka Nyata, Bukan Pitch Deck',
+          title: 'Status Apa Adanya, Bukan Pitch Deck',
           desc: 'Setiap fitur dibangun karena ada permintaan pasar, bukan untuk demo fundraising. Status produk kami catat apa adanya di halaman ini.',
         },
         {
@@ -589,7 +589,7 @@ export const ecosystemSaasData = {
       principles: [
         {
           emoji: '📐',
-          title: 'Real Numbers, Not Pitch Decks',
+          title: 'Honest Status, Not Pitch Decks',
           desc: 'Every feature is built because the market asked for it, not for fundraising demos. Product status on this page is recorded as it is.',
         },
         {
