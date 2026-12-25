@@ -36,14 +36,14 @@ export const ecosystemSaasData = {
       eyebrow: '{live} PRODUK AI LIVE · SATU INFRASTRUKTUR',
       title: 'Produk AI yang sudah *jalan di production*.',
       description:
-        '{live} produk AI live dalam satu infrastruktur — dari API model AI dan pembayaran sampai manajemen iklan. Setiap produk bisa Anda buka dan uji langsung, bukan mockup.',
+        '{live} produk AI live dalam satu infrastruktur — dari API model AI dan pembayaran sampai manajemen iklan. Ini sistem yang berjalan, bukan mockup.',
       ctaPrimary: { text: 'Jelajahi Produk →', href: '#produk' },
       ctaSecondary: { text: 'Hubungi Kami', href: '/contact' },
       liveIndicator: '● Status produk dicatat apa adanya, termasuk yang belum live',
-      metricHighlight: { value: '10', label: 'produk live' },
+      metricHighlight: { value: '11', label: 'produk live' },
       metrics: [
-        { label: 'Total produk', value: '12', highlight: false },
-        { label: 'Live sekarang', value: '10', highlight: false },
+        { label: 'Total produk', value: '13', highlight: false },
+        { label: 'Live sekarang', value: '11', highlight: false },
         { label: 'Dana VC', value: '0', highlight: true },
         { label: 'Founder', value: '1', highlight: false },
       ],
@@ -51,7 +51,7 @@ export const ecosystemSaasData = {
         perusahaan: {
           title: 'Produk AI yang sudah *jalan di production*.',
           description:
-            '{live} produk AI live dalam satu infrastruktur: API model AI, pembayaran, manajemen iklan, dan otomasi media sosial dengan approval manusia. Buka demonya, lalu bicara dengan kami soal kebutuhan perusahaan Anda.',
+            '{live} produk AI live dalam satu infrastruktur: API model AI, pembayaran, manajemen iklan, dan otomasi media sosial dengan approval manusia. Lihat demonya, lalu bicara dengan kami soal kebutuhan perusahaan Anda.',
           ctaPrimary: { text: 'Jadwalkan Demo →', href: '/contact' },
           ctaSecondary: { text: 'Lihat Produk', href: '#produk' },
         },
@@ -94,7 +94,7 @@ export const ecosystemSaasData = {
             'Kursus AI langsung praktik: AI Agent untuk UMKM, konten, guru, dan pelajar — dengan mentor 10+ tahun pengalaman produksi.',
           url: 'https://berkahkarya.org/id/academy',
           category: 'Education',
-          highlight: '39+ kursus · 4 track',
+          highlight: '4 track',
           status: 'live',
           shot: null,
         },
@@ -311,7 +311,7 @@ export const ecosystemSaasData = {
       ],
       stats: [
         { value: '1', label: 'Founder' },
-        { value: '10', label: 'Produk live' },
+        { value: '11', label: 'Produk live' },
         { value: '$0', label: 'VC funding' },
         { value: '24/7', label: 'Berjalan otomatis' },
       ],
@@ -341,14 +341,14 @@ export const ecosystemSaasData = {
       eyebrow: '{live} AI PRODUCTS LIVE · ONE INFRASTRUCTURE',
       title: 'An AI company with *live proof*.<br/>Not a pitch deck.',
       description:
-        '{live} AI products live on one infrastructure — from AI model APIs and payments to ads management. Open and test each one yourself; none of them is a mockup.',
+        '{live} AI products live on one infrastructure — from AI model APIs and payments to ads management. These are running systems, not mockups.',
       ctaPrimary: { text: 'Explore Products →', href: '#produk' },
       ctaSecondary: { text: 'Contact Us', href: '/contact' },
       liveIndicator: '● Product status recorded as it is, including what is not live yet',
-      metricHighlight: { value: '10', label: 'live products' },
+      metricHighlight: { value: '11', label: 'live products' },
       metrics: [
-        { label: 'Total products', value: '12', highlight: false },
-        { label: 'Live now', value: '10', highlight: false },
+        { label: 'Total products', value: '13', highlight: false },
+        { label: 'Live now', value: '11', highlight: false },
         { label: 'VC funding', value: '0', highlight: true },
         { label: 'Founder', value: '1', highlight: false },
       ],
@@ -356,7 +356,7 @@ export const ecosystemSaasData = {
         perusahaan: {
           title: 'AI products already *running in production*.',
           description:
-            '{live} AI products live on one infrastructure: AI model APIs, payments, ads management, and social automation with human approval. Open the demos, then talk to us about what your company needs.',
+            '{live} AI products live on one infrastructure: AI model APIs, payments, ads management, and social automation with human approval. See the demos, then talk to us about what your company needs.',
           ctaPrimary: { text: 'Book a Demo →', href: '/contact' },
           ctaSecondary: { text: 'See the Products', href: '#produk' },
         },
@@ -399,7 +399,7 @@ export const ecosystemSaasData = {
             'Practical AI courses: AI Agents for SMEs, content creators, teachers, and students — mentored by a 10+ year production engineer.',
           url: 'https://berkahkarya.org/en/academy',
           category: 'Education',
-          highlight: '39+ courses · 4 tracks',
+          highlight: '4 tracks',
           status: 'live',
           shot: null,
         },
@@ -616,7 +616,7 @@ export const ecosystemSaasData = {
       ],
       stats: [
         { value: '1', label: 'Founder' },
-        { value: '10', label: 'Live products' },
+        { value: '11', label: 'Live products' },
         { value: '$0', label: 'VC funding' },
         { value: '24/7', label: 'Running autonomously' },
       ],
