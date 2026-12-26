@@ -290,5 +290,7 @@
 }
 
 .shot{margin:0 0 var(--space-9);border:1px solid var(--rule-strong);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-elevated)}
-.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+/* Aspect matches the cropped marketplace screenshot (1440×590, stats row
+   removed until canonical numbers are confirmed). */
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1440/590;object-fit:cover}
 .shot figcaption{font-family:var(--font-mono);font-size:.75rem;color:var(--text-subtle);padding:10px 14px;border-top:1px solid var(--rule)}

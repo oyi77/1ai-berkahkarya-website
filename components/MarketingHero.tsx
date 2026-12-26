@@ -122,7 +122,7 @@ export default function MarketingHero({
 
         {screenshot && (
           <figure className={styles.shot}>
-            <img src={screenshot.src} alt={screenshot.alt} width={1440} height={900} loading="eager" fetchPriority="high" />
+            <img src={screenshot.src} alt={screenshot.alt} width={1440} height={590} loading="eager" fetchPriority="high" />
             <figcaption>{screenshot.caption}</figcaption>
           </figure>
         )}
