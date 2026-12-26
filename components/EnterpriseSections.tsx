@@ -12,6 +12,7 @@
 import { useRef, useState } from 'react';
 import { trackCTAClick } from '@/lib/tracking';
 import type { SaasProduct } from '@/data/ecosystem-saas';
+import { coursesFor } from '@/components/academy/data';
 import styles from './EnterpriseSections.module.css';
 
 type Locale = 'id' | 'en';
@@ -427,23 +428,11 @@ export function Capabilities({ locale }: { locale: Locale }) {
 
 /* ── Academy, compact ──────────────────────────────────────────────────── */
 
-const TRACKS = {
-  id: [
-    { name: 'AI Agent untuk UMKM', meta: 'Level: Pemula → Mahir' },
-    { name: 'AI untuk Pembuatan Konten', meta: 'Level: Pemula → Expert' },
-    { name: 'Belajar AI untuk Pelajar', meta: 'SD · SMP · SMA' },
-    { name: 'AI untuk Guru & Pendidik', meta: 'Semua level guru' },
-  ],
-  en: [
-    { name: 'AI Agents for SMEs', meta: 'Level: Beginner → Advanced' },
-    { name: 'AI for Content Creation', meta: 'Level: Beginner → Expert' },
-    { name: 'AI for Students', meta: 'Elementary · Middle · High school' },
-    { name: 'AI for Teachers & Educators', meta: 'All teaching levels' },
-  ],
-} as const;
-
 export function AcademyCompact({ locale }: { locale: Locale }) {
   const isId = locale === 'id';
+  // Same data source as /academy, so the homepage can never list courses
+  // that page does not actually sell.
+  const courses = coursesFor(locale);
   return (
     <section className={styles.section} id="academy" aria-labelledby="academy-compact-title">
       <div className={styles.wrap}>
@@ -453,19 +442,19 @@ export function AcademyCompact({ locale }: { locale: Locale }) {
         </h2>
         <p className={styles.subtitle}>
           {isId
-            ? 'Kursus praktik dalam 4 jalur, dipandu praktisi dengan 10+ tahun pengalaman production. Jalur yang sama yang kami pakai untuk melatih operator sistem kami sendiri.'
-            : 'Hands-on courses across 4 tracks, taught by a practitioner with 10+ years in production. The same tracks we use to train operators of our own systems.'}
+            ? `${courses.length} kelas praktik, dipandu praktisi dengan 10+ tahun pengalaman production. Materi yang sama yang kami pakai untuk melatih operator sistem kami sendiri.`
+            : `${courses.length} hands-on classes, taught by a practitioner with 10+ years in production. The same material we use to train operators of our own systems.`}
         </p>
         <div className={styles.grid2}>
-          {TRACKS[locale].map((track) => (
+          {courses.map((course) => (
             <a
-              key={track.name}
+              key={course.id}
               href={`/${locale}/academy`}
               className={styles.plainCard}
-              onClick={() => trackCTAClick('academy_track', track.name)}
+              onClick={() => trackCTAClick('academy_track', course.title)}
             >
-              <h3 className={styles.cardTitle}>{track.name}</h3>
-              <p className={styles.cardDesc}>{track.meta}</p>
+              <h3 className={styles.cardTitle}>{course.title}</h3>
+              <p className={styles.cardDesc}>{course.tagline}</p>
             </a>
           ))}
         </div>

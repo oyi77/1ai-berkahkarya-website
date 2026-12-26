@@ -81,7 +81,7 @@ export const transparencyData = {
       subtitle: 'Milestone perusahaan — bukan aktivitas harian',
       events: [
         { date: '2023-Q1', title: 'Konsep BerkahKarya Lahir', description: 'Ide: 1 manusia + AI agents = perusahaan full-stack. Mulai build 1ai-hub core.', type: 'milestone' },
-        { date: '2023-Q3', title: 'OmniRoute v1 Live', description: 'Gateway ke 50+ provider AI. Semantic caching menghemat 70% biaya API.', type: 'launch' },
+        { date: '2023-Q3', title: 'OmniRoute v1 Live', description: 'Gateway multi-provider AI. Semantic caching menekan biaya API.', type: 'launch' },
         { date: '2024-Q1', title: '1AI Launch', description: 'Produk pertama publik. 100 user pertama via organic/word-of-mouth.', type: 'launch' },
         { date: '2024-Q2', title: '1AI-Ads Autonomous', description: 'Campaign Meta/Google jalan 24/7 tanpa human-in-the-loop. Approval guard aktif.', type: 'milestone' },
         { date: '2024-Q3', title: 'Ekosistem Bertumbuh', description: 'Produk-produk baru live. Semua pipeline autonomous.', type: 'milestone' },
@@ -126,7 +126,7 @@ export const transparencyData = {
         },
         {
           q: 'Legalitas entitas & kepemilikan IP?',
-          a: 'PT BerkahKarya Digital Indonesia (AKTA notaris terdaftar). Semua IP (code, model, brand, data) dimiliki 100% oleh entitas. Tidak ada IP contamination dari employer/client sebelumnya.',
+          a: 'Detail entitas legal dan kepemilikan IP (code, model, brand, data) kami sediakan dalam data room saat proses procurement / due diligence, supaya yang Anda terima adalah dokumen resminya — bukan ringkasan di halaman publik.',
         },
         {
           q: 'Risiko single-founder?',
@@ -229,7 +229,7 @@ export const transparencyData = {
       subtitle: 'Company milestones — not daily activity',
       events: [
         { date: '2023-Q1', title: 'BerkahKarya Concept Born', description: 'Idea: 1 human + AI agents = full-stack company. Started building 1ai-hub core.', type: 'milestone' },
-        { date: '2023-Q3', title: 'OmniRoute v1 Live', description: 'Gateway to 50+ AI providers. Semantic caching saves 70% API costs.', type: 'launch' },
+        { date: '2023-Q3', title: 'OmniRoute v1 Live', description: 'Multi-provider AI gateway. Semantic caching cuts API costs.', type: 'launch' },
         { date: '2024-Q1', title: '1AI Launch', description: 'First public product. 100 initial users via organic/word-of-mouth.', type: 'launch' },
         { date: '2024-Q2', title: '1AI-Ads Autonomous', description: 'Meta/Google campaigns running 24/7 without human-in-the-loop. Approval guard active.', type: 'milestone' },
         { date: '2024-Q3', title: 'Growing Ecosystem', description: 'New products live. All pipelines autonomous.', type: 'milestone' },
@@ -274,7 +274,7 @@ export const transparencyData = {
         },
         {
           q: 'Legal entity & IP ownership?',
-          a: 'PT BerkahKarya Digital Indonesia (registered notarial deed). All IP (code, models, brand, data) 100% owned by entity. No IP contamination from prior employers/clients.',
+          a: 'Legal-entity and IP-ownership details (code, models, brand, data) are provided in the data room during procurement / due diligence, so you receive the official documents rather than a summary on a public page.',
         },
         {
           q: 'Single-founder risk?',
